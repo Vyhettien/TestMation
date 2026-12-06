@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Giấy_phép-Apache_2.0-blue.svg?style=flat-square" alt="License: Apache 2.0"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Giấy_phép-GNU_AGPLv3-blue.svg?style=flat-square" alt="License: GNU AGPLv3"></a>
   <img src="https://img.shields.io/badge/Hỗ_trợ-Cloud_AI-8A2BE2.svg?style=flat-square" alt="Supported: Cloud AI">
   <a href="https://azota.vn"><img src="https://img.shields.io/badge/Nền_tảng-Azota-0066FF.svg?style=flat-square" alt="Platform: Azota"></a>
   <a href="https://olm.vn"><img src="https://img.shields.io/badge/Nền_tảng-OLM-00A859.svg?style=flat-square" alt="Platform: OLM"></a>
@@ -220,7 +220,7 @@ TestMation/
 │       │   └── annotated/        # Ảnh đã đánh dấu khung đỏ
 │       └── OLM/                  # Ảnh gốc OLM
 │           └── annotated/        # Ảnh đã đánh dấu khung đỏ
-├── LICENSE                       # Giấy phép mã nguồn mở Apache 2.0
+├── LICENSE                       # Giấy phép mã nguồn mở GNU AGPLv3
 ├── README.md                     # Hướng dẫn tiếng Việt (bản mặc định)
 └── README_EN.md                  # Detailed English Documentation
 ```
