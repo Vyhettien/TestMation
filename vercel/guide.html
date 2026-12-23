@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light" data-page-title-key="page_title_guide">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Hướng dẫn sử dụng TestMation: Cách A (Web AI cloud-template/), Cách B (Plugin Claude Code & Antigravity) và FAQ.">
+  <title>Hướng dẫn — TestMation</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script src="./theme.js"></script>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skip_main">Chuyển tới nội dung chính</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="./index.html" class="brand-link" aria-label="TestMation">
+        <img class="brand-logo" src="./logo.png" alt="TestMation" height="28">
+        <span class="version-tag">v.0.12.23</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính" data-i18n-aria="main_nav_aria">
+        <a class="nav-link" href="./index.html" data-i18n="nav_intro">Giới thiệu</a>
+        <a class="nav-link" href="./features.html" data-i18n="nav_features">Tính năng</a>
+        <a class="nav-link active" href="./guide.html" aria-current="page" data-i18n="nav_guide">Hướng dẫn</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-theme-toggle" aria-label="Đổi giao diện Sáng hoặc Tối" title="Đổi Sáng / Tối" data-i18n-aria="theme_toggle_aria" data-i18n-title="theme_toggle_title">
+          <span id="theme-icon-slot" data-icon="moon" data-icon-size="16"></span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-lang-toggle" aria-label="Switch to English" title="Switch to English">
+          <span data-icon="globe" data-icon-size="15"></span>
+          <span id="lang-label">EN</span>
+        </button>
+        <a class="btn btn-primary btn-sm" id="nav-github-btn" href="https://github.com/Vyhettien/TestMation" target="_blank" rel="noopener noreferrer">
+          <span data-icon="code" data-icon-size="15"></span>
+          <span>GitHub</span>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="btn-mobile-menu" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Mở menu">
+          <span data-icon="menu" data-icon-size="20"></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a class="nav-link" href="./index.html" data-i18n="nav_intro">Giới thiệu</a>
+      <a class="nav-link" href="./features.html" data-i18n="nav_features">Tính năng</a>
+      <a class="nav-link active" href="./guide.html" aria-current="page" data-i18n="nav_guide">Hướng dẫn</a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/Vyhettien/TestMation" target="_blank" rel="noopener noreferrer" style="margin-top:6px;">
+        <span data-icon="externalLink" data-icon-size="14"></span>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div>
+          <div class="hero-eyebrow">
+            <span data-icon="bookOpen" data-icon-size="14"></span>
+            <span data-i18n="guide_eyebrow">Bắt đầu chỉ trong 3 bước</span>
+          </div>
+          <h1 data-i18n="guide_heading">Chọn cách phù hợp. Tạo đề trong vài phút.</h1>
+          <p data-i18n="guide_lead">
+            Dùng ngay <strong>Cách A (Web AI)</strong> không cần cài đặt, hoặc chọn <strong>Cách B (Plugin)</strong> để tự động trọn gói trên máy.
+          </p>
+        </div>
+        <div class="page-banner-actions">
+          <a href="./features.html" class="btn btn-hero-outline">
+            <span data-icon="sparkles" data-icon-size="15"></span>
+            <span data-i18n="nav_features">Tính năng</span>
+          </a>
+        </div>
+      </div>
+
+      <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="w-light" d="M0,26 C320,76 640,4 980,44 C1180,68 1340,46 1440,34 L1440,90 L0,90 Z"/>
+        <path class="w-mid" d="M0,44 C360,84 720,18 1080,54 C1260,72 1370,58 1440,50 L1440,90 L0,90 Z"/>
+        <path class="w-canvas" d="M0,62 C360,92 780,32 1140,66 C1290,80 1380,74 1440,68 L1440,90 L0,90 Z"/>
+      </svg>
+    </section>
+
+    <section class="section" id="guide-root">
+      <div class="container">
+        <div class="guide-switcher-wrap">
+          <div class="pill-tabs" role="tablist" id="guide-tabs">
+            <button type="button" class="pill-tab" role="tab" aria-selected="true" data-guide-tab="cloud" data-i18n="guide_sub_cloud">Cách A: Web AI</button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-guide-tab="plugin" data-i18n="guide_sub_plugin">Cách B: Plugin</button>
+            <button type="button" class="pill-tab" role="tab" aria-selected="false" data-guide-tab="faq" data-i18n="guide_sub_faq">FAQ</button>
+          </div>
+        </div>
+
+        <!-- PLUGIN GUIDE -->
+        <div class="guide-panel" id="guide-panel-plugin">
+          <div class="req-strip">
+            <div class="req-item">
+              <div class="req-top"><strong data-i18n="req_1_t">Agent</strong><span class="pill pill-primary" data-i18n="req_needed">Bắt buộc</span></div>
+              <p data-i18n="req_1_d">Claude Code hoặc Antigravity trên Windows 10/11.</p>
+            </div>
+            <div class="req-item">
+              <div class="req-top"><strong>Git &amp; Mạng</strong><span class="pill pill-primary" data-i18n="req_needed">Bắt buộc</span></div>
+              <p data-i18n="req_2_d">Dùng khi cài lần đầu và tải mẫu đề chính thức.</p>
+            </div>
+            <div class="req-item">
+              <div class="req-top"><strong>Word / LibreOffice</strong><span class="pill" data-i18n="req_opt">Tùy chọn</span></div>
+              <p data-i18n="req_3_d">Giúp agent xem ảnh trang để soát công thức tràn lề.</p>
+            </div>
+            <div class="req-item">
+              <div class="req-top"><strong>Python / Pandoc</strong><span class="pill pill-ok" data-i18n="req_auto">Tự động</span></div>
+              <p data-i18n="req_4_d"><code>tm-setup</code> tự cài vào <code>~/.testmation/</code> sau khi bạn đồng ý.</p>
+            </div>
+          </div>
+
+          <div class="step-stack">
+            <div class="step-row">
+              <div>
+                <div class="step-title-row">
+                  <span class="step-badge">1</span>
+                  <h3 data-i18n="p_s1_title">Cài Plugin</h3>
+                </div>
+                <p class="muted small" style="margin-top:0;" data-i18n="p_s1_desc">Chọn công cụ bạn dùng để sao chép lệnh:</p>
+
+                <div class="seg-control" role="group" aria-label="Chọn AI Coding Agent">
+                  <button type="button" class="seg-btn" id="agent-tab-claude" aria-pressed="true">Claude Code</button>
+                  <button type="button" class="seg-btn" id="agent-tab-agy" aria-pressed="false">Antigravity (agy)</button>
+                </div>
+
+                <div id="install-claude">
+                  <div class="code-block">
+                    <div class="code-head">
+                      <span data-i18n="code_claude_install">Cài đặt (trong Claude Code)</span>
+                      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="cmd-claude-install">
+                        <span data-icon="copy" data-icon-size="13"></span>
+                        <span data-i18n="btn_copy">Sao chép</span>
+                      </button>
+                    </div>
+                    <pre class="code-pre" id="cmd-claude-install">/plugin marketplace add Vyhettien/TestMation
+/plugin install testmation@testmation</pre>
+                  </div>
+                  <div class="code-block">
+                    <div class="code-head">
+                      <span data-i18n="code_claude_update">Cập nhật (PowerShell)</span>
+                      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="cmd-claude-update">
+                        <span data-icon="copy" data-icon-size="13"></span>
+                        <span data-i18n="btn_copy">Sao chép</span>
+                      </button>
+                    </div>
+                    <pre class="code-pre" id="cmd-claude-update">claude plugin marketplace update testmation
+claude plugin update testmation@testmation</pre>
+                  </div>
+                </div>
+
+                <div id="install-agy" class="hidden">
+                  <div class="code-block">
+                    <div class="code-head">
+                      <span data-i18n="code_agy_install">Cài đặt (PowerShell)</span>
+                      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="cmd-agy-install">
+                        <span data-icon="copy" data-icon-size="13"></span>
+                        <span data-i18n="btn_copy">Sao chép</span>
+                      </button>
+                    </div>
+                    <pre class="code-pre" id="cmd-agy-install">git clone https://github.com/Vyhettien/TestMation
+agy plugin install TestMation/plugins/testmation</pre>
+                  </div>
+                  <div class="code-block">
+                    <div class="code-head">
+                      <span data-i18n="code_agy_update">Cập nhật (PowerShell)</span>
+                      <button type="button" class="btn btn-ghost btn-sm" data-copy-target="cmd-agy-update">
+                        <span data-icon="copy" data-icon-size="13"></span>
+                        <span data-i18n="btn_copy">Sao chép</span>
+                      </button>
+                    </div>
+                    <pre class="code-pre" id="cmd-agy-update">git -C TestMation pull
+agy plugin install TestMation/plugins/testmation</pre>
+                  </div>
+                </div>
+              </div>
+
+              <figure class="figure-frame">
+                <button type="button" class="figure-btn" data-lightbox data-img-vi="./img/vi/TestMation-Plugin-Step-1-Install.png" data-img-en="./img/en/TestMation-Plugin-Step-1-Install.png" data-caption-key="fig_p1_cap">
+                  <img data-localized-src data-img-vi="./img/vi/TestMation-Plugin-Step-1-Install.png" data-img-en="./img/en/TestMation-Plugin-Step-1-Install.png" src="./img/vi/TestMation-Plugin-Step-1-Install.png" alt="Bước 1 cài đặt plugin">
+                  <span class="zoom-badge"><span data-icon="eye" data-icon-size="12"></span> <span data-i18n="zoom_hint">Phóng to</span></span>
+                </button>
+                <figcaption data-i18n="fig_p1_cap">Agent luôn hỏi ý bạn trước khi tải tài nguyên còn thiếu.</figcaption>
+              </figure>
+            </div>
+
+            <div class="step-row single-col">
+              <div>
+                <div class="step-title-row">
+                  <span class="step-badge">2</span>
+                  <h3 data-i18n="p_s2_title">Thiết lập &amp; Nạp mẫu đề</h3>
+                </div>
+                <div class="grid-2">
+                  <div class="mini-step">
+                    <strong data-i18n="p_s2_setup_t">Mở phiên mới</strong>
+                    <p data-i18n="p_s2_setup_d"><code>tm-setup</code> tự chạy để cài <code>uv</code>, Python, Pandoc (và tùy chọn Matplotlib, TinyTeX).</p>
+                  </div>
+                  <div class="mini-step">
+                    <strong data-i18n="p_s2_tpl_t">Nạp mẫu OLM / Azota</strong>
+                    <p data-i18n="p_s2_tpl_d">Nói <code>"Nạp mẫu OLM"</code> hoặc <code>"Nạp mẫu Azota"</code> — tải mẫu chính thức và kiểm mã SHA-256.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div>
+                <div class="step-title-row">
+                  <span class="step-badge">3</span>
+                  <h3 data-i18n="p_s3_title">Ra lệnh bằng lời thường</h3>
+                </div>
+                <p class="muted small" style="margin-top:0;" data-i18n="p_s3_desc">Không cần nhớ cú pháp — sao chép câu mẫu dưới đây để dùng ngay:</p>
+                <div class="prompt-list" id="guide-prompt-samples"></div>
+              </div>
+              <figure class="figure-frame">
+                <button type="button" class="figure-btn" data-lightbox data-img-vi="./img/vi/TestMation-Plugin-Step-2-Requests.png" data-img-en="./img/en/TestMation-Plugin-Step-2-Requests.png" data-caption-key="fig_p2_cap">
+                  <img data-localized-src data-img-vi="./img/vi/TestMation-Plugin-Step-2-Requests.png" data-img-en="./img/en/TestMation-Plugin-Step-2-Requests.png" src="./img/vi/TestMation-Plugin-Step-2-Requests.png" alt="Bước 2 nhờ agent bằng lời thường">
+                  <span class="zoom-badge"><span data-icon="eye" data-icon-size="12"></span> <span data-i18n="zoom_hint">Phóng to</span></span>
+                </button>
+                <figcaption data-i18n="fig_p2_cap">Một yêu cầu duy nhất cho trọn đề Word, hình vẽ và báo cáo soát lỗi.</figcaption>
+              </figure>
+            </div>
+
+            <div class="step-row">
+              <div>
+                <div class="step-title-row">
+                  <span class="step-badge">4</span>
+                  <h3 data-i18n="p_s4_title">Soát lỗi &amp; Tải lên nền tảng</h3>
+                </div>
+                <p style="margin-top:0;" data-i18n="p_s4_p1">Đề được lưu trong <code>~/Documents/TestMation</code> gồm <code>.docx</code>, <code>.md</code>, <code>media/</code> và <code>report.md</code>.</p>
+                <ul class="check-list" style="margin-bottom:var(--sp-4);">
+                  <li><span data-icon="checkCircle" data-icon-size="16"></span><span data-i18n="p_s4_c1">Đọc <code>report.md</code> để kiểm lại các mục được đánh dấu.</span></li>
+                  <li><span data-icon="checkCircle" data-icon-size="16"></span><span data-i18n="p_s4_c2">Sửa trong Word xong, nhắn "đồng bộ lại" hoặc bấm <strong>Sync</strong> trên Dashboard.</span></li>
+                  <li><span data-icon="checkCircle" data-icon-size="16"></span><span data-i18n="p_s4_c3">Nhập file <code>.docx</code> lên Azota hoặc OLM rồi giao bài.</span></li>
+                </ul>
+                <div class="tag-row">
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/Vyhettien/TestMation/blob/main/tutorial/HuongDan_Azota.md" target="_blank" rel="noopener noreferrer">
+                    <span data-icon="externalLink" data-icon-size="14"></span>
+                    <span data-i18n="c_link_azota">Hướng dẫn Azota</span>
+                  </a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/Vyhettien/TestMation/blob/main/tutorial/HuongDan_OLM.md" target="_blank" rel="noopener noreferrer">
+                    <span data-icon="externalLink" data-icon-size="14"></span>
+                    <span data-i18n="c_link_olm">Hướng dẫn OLM</span>
+                  </a>
+                </div>
+              </div>
+              <figure class="figure-frame">
+                <button type="button" class="figure-btn" data-lightbox data-img-vi="./img/vi/TestMation-Step-3-Upload.png" data-img-en="./img/en/TestMation-Step-3-Upload.png" data-caption-key="fig_p3_cap">
+                  <img data-localized-src data-img-vi="./img/vi/TestMation-Step-3-Upload.png" data-img-en="./img/en/TestMation-Step-3-Upload.png" src="./img/vi/TestMation-Step-3-Upload.png" alt="Bước 3 nhập file Word">
+                  <span class="zoom-badge"><span data-icon="eye" data-icon-size="12"></span> <span data-i18n="zoom_hint">Phóng to</span></span>
+                </button>
+                <figcaption data-i18n="fig_p3_cap">Nền tảng tự nhận diện toàn bộ câu hỏi và đáp án từ file .docx.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEB AI GUIDE -->
+        <div class="guide-panel active" id="guide-panel-cloud">
+          <div class="alert-box alert-info" role="note">
+            <span data-icon="globe" data-icon-size="18" style="margin-top:2px;"></span>
+            <div>
+              <strong data-i18n="cloud_freeze_title">Dùng ngay trên trình duyệt — không cần cài đặt</strong>
+              <div data-i18n="cloud_freeze_body">Bộ câu lệnh này được giữ nguyên, không còn cập nhật song song với plugin. Cần vẽ hình, Testywhere hoặc Dashboard hãy chọn Cách B (Plugin).</div>
+            </div>
+          </div>
+
+          <div class="step-stack">
+            <div class="step-row">
+              <div>
+                <div class="step-title-row">
+                  <span class="step-badge">1</span>
+                  <h3 data-i18n="c_s1_title">Tải file câu lệnh mẫu</h3>
+                </div>
+                <p class="muted small" style="margin-top:0;" data-i18n="c_s1_desc">Tải file rồi đính kèm vào khung chat — không copy/dán trực tiếp.</p>
+                <div class="table-wrap">
+                  <table class="clean-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="c_tbl_type">Loại đề</th>
+                        <th>Azota</th>
+                        <th>OLM</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td data-i18n="c_row_vi">Đề thường (VI)</td>
+                        <td><a href="https://github.com/Vyhettien/TestMation/blob/main/cloud-template/Azota/AzotaMation.md" target="_blank" rel="noopener noreferrer"><code>AzotaMation.md</code></a></td>
+                        <td><a href="https://github.com/Vyhettien/TestMation/blob/main/cloud-template/OLM/OLMation.md" target="_blank" rel="noopener noreferrer"><code>OLMation.md</code></a></td>
+                      </tr>
+                      <tr>
+                        <td data-i18n="c_row_en">Đề thường (EN)</td>
+                        <td><a href="https://github.com/Vyhettien/TestMation/blob/main/cloud-template/Azota/AzotaMation_EN.md" target="_blank" rel="noopener noreferrer"><code>AzotaMation_EN.md</code></a></td>
+                        <td><a href="https://github.com/Vyhettien/TestMation/blob/main/cloud-template/OLM/OLMation_EN.md" target="_blank" rel="noopener noreferrer"><code>OLMation_EN.md</code></a></td>
+                      </tr>
+                      <tr>
+                        <td data-i18n="c_row_hsa">HSA (150 câu)</td>
+                        <td><a href="https://github.com/Vyhettien/TestMation/blob/main/cloud-template/Azota/AzotaMation_HSA.md" target="_blank" rel="noopener noreferrer"><code>AzotaMation_HSA.md</code></a></td>
+                        <td><a href="https://github.com/Vyhettien/TestMation/blob/main/cloud-template/OLM/OLMation_HSA.md" target="_blank" rel="noopener noreferrer"><code>OLMation_HSA.md</code></a></td>
+                      </tr>
+                      <tr>
+                        <td data-i18n="c_row_vact">V-ACT (120 câu)</td>
+                        <td><a href="https://github.com/Vyhettien/TestMation/blob/main/cloud-template/Azota/AzotaMation_VACT.md" target="_blank" rel="noopener noreferrer"><code>AzotaMation_VACT.md</code></a></td>
+                        <td><a href="https://github.com/Vyhettien/TestMation/blob/main/cloud-template/OLM/OLMation_VACT.md" target="_blank" rel="noopener noreferrer"><code>OLMation_VACT.md</code></a></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/Vyhettien/TestMation/releases/tag/TestMation" target="_blank" rel="noopener noreferrer">
+                  <span data-icon="download" data-icon-size="14"></span>
+                  <span data-i18n="c_btn_releases">Tải trên GitHub Releases</span>
+                </a>
+              </div>
+              <figure class="figure-frame">
+                <button type="button" class="figure-btn" data-lightbox data-img-vi="./img/vi/TestMation-Step-1-Download.png" data-img-en="./img/en/TestMation-Step-1-Download.png" data-caption-key="fig_c1_cap">
+                  <img data-localized-src data-img-vi="./img/vi/TestMation-Step-1-Download.png" data-img-en="./img/en/TestMation-Step-1-Download.png" src="./img/vi/TestMation-Step-1-Download.png" alt="Bước 1 tải bộ mẫu">
+                  <span class="zoom-badge"><span data-icon="eye" data-icon-size="12"></span> <span data-i18n="zoom_hint">Phóng to</span></span>
+                </button>
+                <figcaption data-i18n="fig_c1_cap">Chọn đúng file cho Azota hoặc OLM.</figcaption>
+              </figure>
+            </div>
+
+            <div class="step-row">
+              <div>
+                <div class="step-title-row">
+                  <span class="step-badge">2</span>
+                  <h3 data-i18n="c_s2_title">Chạy 3 lệnh P1 → P2 → P3</h3>
+                </div>
+                <div class="prompt-list" style="margin-bottom:var(--sp-4);">
+                  <div class="prompt-row">
+                    <div><strong data-i18n="c_s2_init">Nạp mẫu:</strong> <span class="small muted" data-i18n="c_s2_init_d">Đính kèm file mẫu trong chat mới và nhắn "Nạp cấu hình mẫu này giúp tôi".</span></div>
+                  </div>
+                  <div class="prompt-row">
+                    <div><code>P1</code> — <span class="small muted" data-i18n="c_s2_p1">Đính kèm đề gốc (ảnh, PDF, Word) để AI đọc và đếm câu.</span></div>
+                  </div>
+                  <div class="prompt-row">
+                    <div><code>P2</code> — <span class="small muted" data-i18n="c_s2_p2">Định dạng câu hỏi, phương án và đáp án theo chuẩn nền tảng.</span></div>
+                  </div>
+                  <div class="prompt-row">
+                    <div><code>P3</code> — <span class="small muted" data-i18n="c_s2_p3">Viết lời giải chi tiết và xuất file <code>.docx</code>.</span></div>
+                  </div>
+                </div>
+                <div class="alert-box alert-info" style="margin-bottom:0;">
+                  <span data-icon="sparkles" data-icon-size="17" style="margin-top:2px;"></span>
+                  <div class="small" data-i18n="c_s2_tip"><strong>Mẹo:</strong> AI dừng giữa chừng? Gõ <code>P1.2</code>, <code>P2.2</code> hoặc <code>P3.2</code>. Ưu tiên AI có Python Code Sandbox để công thức đẹp nhất.</div>
+                </div>
+              </div>
+              <figure class="figure-frame">
+                <button type="button" class="figure-btn" data-lightbox data-img-vi="./img/vi/TestMation-Step-2-AI.png" data-img-en="./img/en/TestMation-Step-2-AI.png" data-caption-key="fig_c2_cap">
+                  <img data-localized-src data-img-vi="./img/vi/TestMation-Step-2-AI.png" data-img-en="./img/en/TestMation-Step-2-AI.png" src="./img/vi/TestMation-Step-2-AI.png" alt="Bước 2 đưa đề cho AI">
+                  <span class="zoom-badge"><span data-icon="eye" data-icon-size="12"></span> <span data-i18n="zoom_hint">Phóng to</span></span>
+                </button>
+                <figcaption data-i18n="fig_c2_cap">Gửi lần lượt P1, P2, P3 để nhận file Word.</figcaption>
+              </figure>
+            </div>
+
+            <div class="step-row">
+              <div>
+                <div class="step-title-row">
+                  <span class="step-badge">3</span>
+                  <h3 data-i18n="c_s3_title">Nhập file lên Azota hoặc OLM</h3>
+                </div>
+                <p style="margin-top:0;" data-i18n="c_s3_desc">Tải <code>.docx</code> về và nhập trực tiếp lên nền tảng thi để giao bài cho lớp.</p>
+                <div class="tag-row">
+                  <a class="btn btn-primary btn-sm" href="https://github.com/Vyhettien/TestMation/blob/main/tutorial/HuongDan_Azota.md" target="_blank" rel="noopener noreferrer">
+                    <span data-icon="externalLink" data-icon-size="14"></span>
+                    <span data-i18n="c_link_azota">Hướng dẫn Azota</span>
+                  </a>
+                  <a class="btn btn-accent btn-sm" href="https://github.com/Vyhettien/TestMation/blob/main/tutorial/HuongDan_OLM.md" target="_blank" rel="noopener noreferrer">
+                    <span data-icon="externalLink" data-icon-size="14"></span>
+                    <span data-i18n="c_link_olm">Hướng dẫn OLM</span>
+                  </a>
+                </div>
+              </div>
+              <figure class="figure-frame">
+                <button type="button" class="figure-btn" data-lightbox data-img-vi="./img/vi/TestMation-3-Steps.png" data-img-en="./img/en/TestMation-3-Steps.png" data-caption-key="fig_c3_cap">
+                  <img data-localized-src data-img-vi="./img/vi/TestMation-3-Steps.png" data-img-en="./img/en/TestMation-3-Steps.png" src="./img/vi/TestMation-3-Steps.png" alt="3 bước tạo đề">
+                  <span class="zoom-badge"><span data-icon="eye" data-icon-size="12"></span> <span data-i18n="zoom_hint">Phóng to</span></span>
+                </button>
+                <figcaption data-i18n="fig_c3_cap">3 bước gọn từ đề gốc đến lớp học online.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="guide-panel" id="guide-panel-faq">
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary><span data-i18n="faq_1_q">TestMation có tự tạo câu hỏi mới không?</span><span data-icon="chevronDown" data-icon-size="16"></span></summary>
+              <div class="faq-body" data-i18n="faq_1_a">Không. Công cụ chỉ chuyển đề thi có sẵn sang đúng định dạng nền tảng kèm đáp án và lời giải.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n="faq_2_q">Cập nhật plugin có mất mẫu đề và thiết lập không?</span><span data-icon="chevronDown" data-icon-size="16"></span></summary>
+              <div class="faq-body" data-i18n="faq_2_a">Không. Mọi thiết lập, mẫu đề và theme lưu riêng tại <code>~/.testmation/</code>, dùng chung cho cả Claude Code và Antigravity.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n="faq_3_q">Sửa trực tiếp trong Word thì giữ lại thế nào?</span><span data-icon="chevronDown" data-icon-size="16"></span></summary>
+              <div class="faq-body" data-i18n="faq_3_a">Nhắn "đồng bộ lại" hoặc bấm <strong>Sync</strong> trên Dashboard để cập nhật ngược từ <code>.docx</code> về bản <code>.md</code>.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n="faq_4_q">Đổi phông chữ và lề trang Word ở đâu?</span><span data-icon="chevronDown" data-icon-size="16"></span></summary>
+              <div class="faq-body" data-i18n="faq_4_a">Nói "đổi phông chữ của đề sang Times New Roman" — <code>tm-template</code> sẽ cập nhật file <code>reference.docx</code> giúp bạn.</div>
+            </details>
+            <details class="faq-item">
+              <summary><span data-i18n="faq_5_q">Testywhere có cần mạng hay cài app không?</span><span data-icon="chevronDown" data-icon-size="16"></span></summary>
+              <div class="faq-body" data-i18n="faq_5_a">Không. Toàn bộ đề nằm trong 1 file <code>.html</code> duy nhất, mở thẳng bằng trình duyệt trên điện thoại hoặc máy tính.</div>
+            </details>
+          </div>
+        </div>
+
+        <div class="next-page-cta">
+          <div>
+            <h3 data-i18n="next_from_guide_t">Muốn xem lại danh sách skill?</h3>
+            <p data-i18n="next_from_guide_d">Tra cứu 11 skill và ảnh chụp Dashboard tại trang Tính năng.</p>
+          </div>
+          <div class="tag-row">
+            <a href="./features.html" class="btn btn-primary">
+              <span data-icon="sparkles" data-icon-size="15"></span>
+              <span data-i18n="nav_features">Tính năng</span>
+            </a>
+            <a href="./index.html" class="btn btn-secondary">
+              <span data-icon="home" data-icon-size="15"></span>
+              <span data-i18n="nav_intro">Giới thiệu</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-cta-wrap">
+    <svg class="footer-wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="w-light" d="M0,18 C320,64 760,0 1120,38 C1280,54 1380,44 1440,36 L1440,72 L0,72 Z"/>
+      <path class="w-mid" d="M0,34 C380,72 820,16 1180,48 C1310,60 1390,54 1440,48 L1440,72 L0,72 Z"/>
+      <path class="w-surface" d="M0,48 C420,76 860,28 1220,56 C1330,64 1400,60 1440,56 L1440,72 L0,72 Z"/>
+    </svg>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img class="brand-logo" src="./logo.png" alt="TestMation" height="28">
+            <p data-i18n="footer_tagline">Chuyển đề thi có sẵn sang Word chuẩn Azota, OLM và trang thi offline Testywhere.</p>
+          </div>
+          <div class="footer-links">
+            <div class="footer-col">
+              <h4 data-i18n="footer_nav_h">Trang</h4>
+              <ul>
+                <li><a href="./index.html" data-i18n="nav_intro">Giới thiệu</a></li>
+                <li><a href="./features.html" data-i18n="nav_features">Tính năng</a></li>
+                <li><a href="./guide.html" data-i18n="nav_guide">Hướng dẫn</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4 data-i18n="footer_res_h">Tài nguyên</h4>
+              <ul>
+                <li><a href="https://github.com/Vyhettien/TestMation" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://github.com/Vyhettien/TestMation/releases/tag/TestMation" target="_blank" rel="noopener noreferrer" data-i18n="nav_releases">Bản phát hành</a></li>
+                <li><a href="https://github.com/Vyhettien/TestMation/blob/main/plugins/testmation/README.md" target="_blank" rel="noopener noreferrer" data-i18n="footer_plugin_doc">Tài liệu Plugin</a></li>
+              </ul>
+            </div>
+            <div class="footer-col">
+              <h4 data-i18n="footer_lic_h">Giấy phép</h4>
+              <ul>
+                <li><a href="https://github.com/Vyhettien/TestMation/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU AGPLv3</a></li>
+                <li><span class="muted">SIL OFL 1.1</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>TestMation v.0.12.23</span>
+          <span data-i18n="footer_note">Mã nguồn mở · Windows 10/11</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="modal-lightbox">
+      <div class="modal-head">
+        <h3 id="lightbox-caption"></h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-close-lightbox" aria-label="Đóng" data-i18n-aria="btn_close">
+          <span data-icon="x" data-icon-size="16"></span>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./icons.js"></script>
+  <script src="./i18n.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
