@@ -8,11 +8,13 @@
     page_title_intro: "TestMation — Overview",
     page_title_features: "Features — TestMation",
     page_title_guide: "Guide — TestMation",
+    page_title_support: "Support — TestMation",
     skip_main: "Skip to main content",
     main_nav_aria: "Main navigation",
     nav_intro: "Overview",
     nav_features: "Features",
     nav_guide: "Guide",
+    nav_support: "Support",
     nav_releases: "Releases",
     theme_toggle_aria: "Switch light or dark mode",
     theme_toggle_title: "Light / Dark",
@@ -194,6 +196,29 @@
     next_from_guide_t: "Need the skill directory?",
     next_from_guide_d: "Browse all 11 skills and Dashboard previews on Features.",
 
+    support_eyebrow: "Support TestMation",
+    support_heading: "Keep TestMation free.",
+    support_lead: "Every contribution helps maintain Azota/OLM templates, build new features, and keep the project open for teachers.",
+    support_star_btn: "Star on GitHub",
+    donate_qr_cap: "Scan the QR code to support TestMation — thank you!",
+    donate_download: "Download QR",
+    support_why_title: "What your support enables",
+    support_voluntary: "100% optional",
+    support_why_lead: "TestMation is free and open source under GNU AGPLv3. Buying a coffee helps keep development active:",
+    support_w1: "<strong>Template upkeep:</strong> stay aligned with Azota, OLM, HSA, and V-ACT updates.",
+    support_w2: "<strong>Broader support:</strong> add more AI coding agents plus macOS/Linux support.",
+    support_w3: "<strong>Better tools:</strong> expand Testywhere themes and polish the local Dashboard.",
+    support_free_title: "Free ways to help",
+    support_f1_t: "Star the repo",
+    support_f1_d: "Give TestMation a Star on GitHub so more teachers can find it.",
+    support_f2_t: "Share it",
+    support_f2_d: "Recommend it to colleagues building online exams.",
+    support_f3_t: "Feedback & bugs",
+    support_f3_d: "Open a GitHub Issue or send an email if you spot a problem.",
+    support_contact_title: "Connect & Contact",
+    next_from_support_t: "Thank you for your support!",
+    next_from_support_d: "Head to the Guide page to create your first exam.",
+
     footer_tagline: "Convert existing exams to Azota/OLM Word files and offline Testywhere pages.",
     footer_nav_h: "Pages",
     footer_res_h: "Resources",
@@ -204,7 +229,15 @@
     btn_close: "Close",
   };
 
-  const VI_CACHE = new Map();
+  const VI_EXTRA = {
+    donate_qr_cap: "Quét mã QR để ủng hộ TestMation — cảm ơn bạn!",
+    gal_cap_projects: "Theo dõi mọi dự án đề, trạng thái Sync Word và các mục cần kiểm lại.",
+    gal_cap_project: "Chạy Sync, Build .docx, Check, đổi nền tảng, xem trước trang và Testywhere ngay trên một màn hình.",
+    gal_cap_prompts: "Chạy câu lệnh TestMation trực tiếp qua Antigravity CLI hoặc Claude Code CLI và xem kết quả trực tiếp.",
+    gal_cap_studio: "Chỉnh màu nền sáng/tối, kiểm độ tương phản, mô phỏng điện thoại/máy tính và đóng gói file .zip.",
+  };
+
+  const VI_CACHE = new Map(Object.entries(VI_EXTRA));
   let currentLang = "vi";
 
   try {

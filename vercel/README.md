@@ -11,6 +11,7 @@ Vercel serves each `.html` file natively, and `cleanUrls: true` in `vercel.json`
 | `index.html` | `/` | **Giới thiệu (Overview):** Hero, benefits, stats, Way B vs Way A comparison, and plugin architecture |
 | `features.html` | `/features` | **Tính năng (Features):** Word & Testywhere spotlights, Dashboard gallery, 11-skill explorer, and output formats |
 | `guide.html` | `/guide` | **Hướng dẫn (Guide):** Way A (`cloud-template/`), Way B (Plugin), and FAQ (`#cloud`, `#plugin`, `#faq`) |
+| `supportme.html` | `/supportme` | **Ủng hộ (Support):** Donate QR poster, free ways to help, and direct contact links |
 
 ## Preview Locally
 
