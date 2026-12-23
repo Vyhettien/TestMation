@@ -1,0 +1,15 @@
+{
+  "name": "testmation",
+  "description": "TestMation plugin for AI Agent (Claude Code, Antigravity): turn exam sources into Word files for online exam platforms, with figures and offline Testywhere pages.",
+  "owner": {
+    "name": "Vyhettien",
+    "url": "https://github.com/Vyhettien"
+  },
+  "plugins": [
+    {
+      "name": "testmation",
+      "source": "./plugins/testmation",
+      "description": "TestMation: turn existing exams (photos, scans, PDFs, Word) into Word files for online exam platforms, with native equations, worked solutions, figures and offline Testywhere pages."
+    }
+  ]
+}
