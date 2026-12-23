@@ -1,0 +1,39 @@
+[project]
+name = "testmation"
+# The single source of the plugin version.
+version = "0.12.23"
+description = "TestMation plugin for AI coding agents: convert exam sources into Word files for online exam platforms, figures and Testywhere pages."
+readme = "README.md"
+license = "AGPL-3.0-or-later"
+requires-python = ">=3.11"
+dependencies = [
+    # pypandoc_binary bundles Pandoc; never declare plain `pypandoc` next to it.
+    "pypandoc_binary>=1.15",
+    "panflute>=2.3",
+    "Pillow>=11.0",
+    "pypdfium2>=4.30",
+]
+
+[project.optional-dependencies]
+figures = ["matplotlib>=3.9"]
+tex = ["pytinytex>=0.4"]
+# ffmpeg for .mp4 animations, installed only on request (setup install --only ffmpeg).
+mp4 = ["imageio-ffmpeg>=0.5"]
+
+[project.scripts]
+testmation = "testmation.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "matplotlib>=3.9",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["dev-tests/tests"]
+pythonpath = ["src", "dev-tests"]
+addopts = "-ra"
