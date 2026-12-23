@@ -1,0 +1,20 @@
+{
+  "name": "testmation",
+  "displayName": "TestMation",
+  "version": "0.12.23",
+  "description": "TestMation: turn existing exams (photos, scans, PDFs, Word) into Word files for online exam platforms, with native equations, worked solutions, figures and offline Testywhere pages.",
+  "logo": "assets/logo.png",
+  "category": "Productivity",
+  "suggestedPrompts": [
+    "Cài đặt TestMation",
+    "TestMation: tạo đề OLM từ file đề trong thư mục này",
+    "Cho tôi xem các thiết lập hiện tại của TestMation"
+  ],
+  "author": {
+    "name": "Vyhettien"
+  },
+  "homepage": "https://github.com/Vyhettien/TestMation",
+  "repository": "https://github.com/Vyhettien/TestMation",
+  "license": "AGPL-3.0-or-later",
+  "keywords": ["exam", "online-exam", "olm", "azota", "docx", "word", "omml", "equations", "worked-solutions", "pdf", "tikz", "pgfplots", "matplotlib", "testywhere", "offline", "education", "teacher", "vietnamese", "claude-code", "antigravity"]
+}
