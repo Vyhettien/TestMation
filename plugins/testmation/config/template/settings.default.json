@@ -1,0 +1,25 @@
+{
+  "numbering": "platform",
+  "groups": "platform",
+  "solution_detail": "full",
+  "equivalent_question": false,
+  "azota_answer_style": 1,
+  "translation": true,
+  "essay_numeric": "short_answer",
+  "outputs": {
+    "md_base64": false,
+    "testywhere": false
+  },
+  "figures": {
+    "solution_figures": "auto",
+    "animation": false,
+    "animation_format": "gif",
+    "web_images": true,
+    "ai_images": true
+  },
+  "reference_docx": "default",
+  "metadata": {
+    "author": "",
+    "status": "draft"
+  }
+}
