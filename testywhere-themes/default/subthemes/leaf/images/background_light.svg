@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs>
+    <pattern id="leaf" width="160" height="160" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+      <path d="M30 96c0-36 26-60 62-60 0 36-26 60-62 60z" fill="none" stroke="#0f766e" stroke-width="2" opacity=".55"/>
+      <path d="M30 96 76 50" stroke="#0f766e" stroke-width="2" opacity=".45"/>
+      <circle cx="128" cy="124" r="5" fill="#0f766e" opacity=".35"/>
+      <circle cx="118" cy="30" r="3" fill="#0f766e" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="#f3f1e7"/>
+  <rect width="1920" height="1080" fill="url(#leaf)"/>
+</svg>
