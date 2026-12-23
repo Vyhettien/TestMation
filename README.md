@@ -199,6 +199,8 @@ Bảng dưới đây chỉ liệt kê các thư mục chính mà bạn cần bi�
 | `cloud-template/` | Các file câu lệnh để tải về rồi đính kèm cho web AI (Cách A) |
 | `plugins/testmation/` | Plugin cho Claude Code và Antigravity (Cách B) |
 | `agent-template/` | Mẫu đề chính thức của OLM và Azota; plugin nạp mẫu từ đây khi bạn cần |
+| `testywhere-themes/` | Bộ giao diện mẫu cho trang làm bài offline Testywhere (gồm theme `default/` để tham khảo và tùy chỉnh) |
+| `vercel/` | Website tĩnh giới thiệu và hướng dẫn TestMation (triển khai trên Vercel) |
 | `tutorial/` | Hướng dẫn từng bước có ảnh minh họa |
 | `test-exams/` | Đề mẫu để thử công cụ: bộ đề tham khảo 2025 của Bộ GD&ĐT (12 môn, có bản PDF và Word) |
 
@@ -207,4 +209,4 @@ Bảng dưới đây chỉ liệt kê các thư mục chính mà bạn cần bi�
 Dự án dùng hai giấy phép:
 
 - **GNU AGPLv3** ([LICENSE](LICENSE)): áp dụng cho toàn bộ dự án, trừ các theme Testywhere.
-- **SIL Open Font License 1.1 (OFL)**: áp dụng cho font chữ trong các theme Testywhere (`plugins/testmation/testywhere/themes/`). Thông tin bản quyền của từng font nằm trong file `OFL.txt` ở mỗi thư mục `fonts/`.
+- **SIL Open Font License 1.1 (OFL)**: áp dụng cho font chữ trong các theme Testywhere (`plugins/testmation/testywhere/themes/`, `testywhere-themes/`) và website `vercel/`. Thông tin bản quyền của từng font nằm trong file `OFL.txt` hoặc `README.md` ở mỗi thư mục `fonts/`.
