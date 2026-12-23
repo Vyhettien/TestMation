@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>TestMation</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Chuyển tới nội dung chính</a>
+
+  <!-- The blue waves of the TestMation background: one band behind the page title, one at the foot. -->
+  <div class="waves" aria-hidden="true">
+    <svg class="wave-top" viewBox="0 0 1440 150" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="wave-grad-top" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" class="wave-stop-a"/>
+          <stop offset="1" class="wave-stop-b"/>
+        </linearGradient>
+      </defs>
+      <path class="wave-light" d="M0,0 H1440 V132 C1200,150 960,150 740,140 C520,130 300,112 0,118 Z"/>
+      <path class="wave-mid" d="M0,0 H1440 V112 C1180,124 920,140 660,128 C430,118 220,104 0,104 Z"/>
+      <path class="wave-deep" d="M0,0 H1440 V70 C1200,62 960,78 720,92 C480,104 240,104 0,96 Z" fill="url(#wave-grad-top)"/>
+    </svg>
+    <svg class="wave-bottom" viewBox="0 0 1440 150" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="wave-grad-bottom" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" class="wave-stop-a"/>
+          <stop offset="1" class="wave-stop-b"/>
+        </linearGradient>
+      </defs>
+      <path class="wave-light" d="M0,0 H1440 V132 C1200,150 960,150 740,140 C520,130 300,112 0,118 Z"/>
+      <path class="wave-mid" d="M0,0 H1440 V112 C1180,124 920,140 660,128 C430,118 220,104 0,104 Z"/>
+      <path class="wave-deep" d="M0,0 H1440 V70 C1200,62 960,78 720,92 C480,104 240,104 0,96 Z" fill="url(#wave-grad-bottom)"/>
+    </svg>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Điều hướng chính">
+      <div class="brand">
+        <!-- Like YouTube: the menu button before the logo folds the sidebar (to a rail of icons on a
+             wide window, to this row on a narrow one) and opens it again. -->
+        <button type="button" class="nav-toggle" id="btn-nav-toggle" aria-controls="sidebar-panel" aria-expanded="false" aria-label="Ẩn hoặc hiện thanh điều hướng" title="Ẩn / hiện thanh điều hướng">
+          <span data-icon="menu" data-icon-size="20"></span>
+        </button>
+        <div class="brand-text">
+          <button type="button" class="brand-home" id="btn-home" title="Về trang chủ" aria-label="Về trang chủ">
+            <img class="brand-logo" src="/logo.png" alt="TestMation" width="168" height="34">
+          </button>
+          <div class="brand-sub" id="app-version">v.0.12.23</div>
+        </div>
+      </div>
+
+      <!-- On a wide window this wrapper does not exist for the layout (display: contents). -->
+      <div class="sidebar-panel" id="sidebar-panel">
+      <button type="button" class="cmdk-trigger" id="btn-open-cmdk" aria-label="Mở bảng lệnh nhanh (Ctrl+K)">
+        <span class="cmdk-trigger-left">
+          <span data-icon="search" data-icon-size="14"></span>
+          <span>Tìm nhanh...</span>
+        </span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+
+      <nav class="nav" id="main-nav" role="tablist" aria-orientation="vertical" aria-label="Các khu vực quản lý">
+        <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
+        <div class="nav-group-label" role="presentation">Đề theo mẫu</div>
+        <button type="button" class="nav-item" role="tab" id="nav-tab-projects" aria-selected="true" aria-controls="tab-projects" data-tab="projects">
+          <span data-icon="folder" data-icon-size="17"></span>
+          <span>Dự án đề cương</span>
+          <span class="nav-badge" id="badge-projects">0</span>
+        </button>
+        <button type="button" class="nav-item" role="tab" id="nav-tab-prompts" aria-selected="false" aria-controls="tab-prompts" data-tab="prompts" tabindex="-1">
+          <span data-icon="sparkles" data-icon-size="17"></span>
+          <span>Chạy câu lệnh AI</span>
+          <span class="nav-badge" id="badge-prompts">0</span>
+        </button>
+        <button type="button" class="nav-item" role="tab" id="nav-tab-templates" aria-selected="false" aria-controls="tab-templates" data-tab="templates" tabindex="-1">
+          <span data-icon="fileText" data-icon-size="17"></span>
+          <span>Mẫu &amp; Word</span>
+          <span class="nav-badge" id="badge-templates">0</span>
+        </button>
+        <div class="nav-group-label nav-group-tw" role="presentation">TESTYWHERE</div>
+        <button type="button" class="nav-item nav-item-tw" role="tab" id="nav-tab-studio" aria-selected="false" aria-controls="tab-studio" data-tab="studio" tabindex="-1">
+          <span data-icon="palette" data-icon-size="17"></span>
+          <span>Giao diện Testywhere</span>
+          <span class="nav-badge" id="badge-themes">0</span>
+        </button>
+        <button type="button" class="nav-item nav-item-tw" role="tab" id="nav-tab-twsettings" aria-selected="false" aria-controls="tab-twsettings" data-tab="twsettings" tabindex="-1">
+          <span data-icon="sliders" data-icon-size="17"></span>
+          <span>Thiết lập Testywhere</span>
+        </button>
+        <div class="nav-divider" role="presentation"></div>
+        <button type="button" class="nav-item" role="tab" id="nav-tab-system" aria-selected="false" aria-controls="tab-system" data-tab="system" tabindex="-1">
+          <span data-icon="activity" data-icon-size="17"></span>
+          <span>Hệ thống</span>
+        </button>
+        <button type="button" class="nav-item" role="tab" id="nav-tab-settings" aria-selected="false" aria-controls="tab-settings" data-tab="settings" tabindex="-1">
+          <span data-icon="sliders" data-icon-size="17"></span>
+          <span>Thiết lập</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="telemetry-box">
+          <div class="status-row">
+            <span class="status-label">Nền tảng</span>
+            <select class="pill pill-primary pill-select" id="pill-platform" aria-label="Mẫu đang dùng" title="Bấm để đổi mẫu đang dùng"></select>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Testywhere</span>
+            <span class="pill" id="pill-theme">default</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Đồng bộ trực tiếp</span>
+            <span class="sse-status" id="sse-status">
+              <span class="sse-dot" aria-hidden="true"></span>
+              <span id="sse-label">Đang nối</span>
+            </span>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-theme-toggle" aria-label="Đổi giao diện Sáng hoặc Tối" title="Đổi Sáng / Tối">
+            <span id="theme-icon-slot" data-icon="moon" data-icon-size="15"></span>
+          </button>
+          <!-- Dashboard language (VI/EN): i18n.js fills in the label, title and aria-label. -->
+          <button type="button" class="btn btn-ghost btn-sm lang-toggle" id="btn-lang-toggle">
+            <span data-icon="globe" data-icon-size="15"></span>
+            <span data-lang-label>EN</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh" aria-label="Làm mới dữ liệu" title="Làm mới">
+            <span data-icon="refresh" data-icon-size="15"></span>
+          </button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-shutdown" aria-label="Tắt máy chủ bảng điều khiển" title="Tắt bảng điều khiển">
+            <span data-icon="power" data-icon-size="15"></span>
+            <span>Tắt</span>
+          </button>
+        </div>
+      </div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="main-content">
+      <div class="alert alert-warn stale-banner hidden" id="stale-banner" role="alert">
+        <div class="alert-body">
+          <span data-icon="alertTriangle" data-icon-size="18"></span>
+          <div>
+            <strong>Bảng điều khiển vừa được cập nhật.</strong>
+            <span>Máy chủ đang chạy bản cũ nên vài chức năng mới sẽ báo lỗi. Bấm Khởi động lại để tải bản mới.</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-stale-restart">
+          <span data-icon="refresh" data-icon-size="14"></span>
+          <span>Khởi động lại</span>
+        </button>
+      </div>
+      <!-- TAB 1: PROJECTS -->
+      <section class="tab-panel active" id="tab-projects" role="tabpanel" aria-labelledby="nav-tab-projects">
+        <div id="projects-list-view">
+          <div class="panel-header">
+            <div>
+              <h1>Dự án đề cương</h1>
+              <p class="muted">Điều khiển tập trung các lệnh Sync, Build, Check, Convert, xem trước và Testywhere.</p>
+            </div>
+            <div class="header-actions">
+              <button type="button" class="btn btn-secondary" id="btn-open-external">
+                <span data-icon="folder" data-icon-size="16"></span>
+                <span>Mở dự án khác</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-new-project">
+                <span data-icon="plus" data-icon-size="16"></span>
+                <span>Tạo dự án mới</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary strip: all projects, the complete ones, and the faulty ones by name -->
+          <div class="kpi-strip" aria-label="Tổng quan trạng thái">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span>Tổng dự án</span>
+              </div>
+              <div class="kpi-value tabular" id="kpi-total">0</div>
+              <div class="kpi-sub" id="kpi-root-name">—</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span>Dự án hoàn chỉnh</span>
+              </div>
+              <div class="kpi-value tabular" id="kpi-complete">0</div>
+              <div class="kpi-sub">Có đủ đề gốc và đề Word</div>
+            </div>
+            <div class="kpi-card kpi-card-problems">
+              <div class="kpi-top">
+                <span>Dự án bị lỗi</span>
+              </div>
+              <div class="kpi-value tabular" id="kpi-faulty">0</div>
+              <ul class="kpi-problems" id="kpi-problems"></ul>
+            </div>
+          </div>
+
+          <!-- Compact projects_root bar -->
+          <div class="root-bar card" id="projects-root-bar">
+            <div class="root-bar-info">
+              <span class="label-sm">Thư mục dự án:</span>
+              <code id="projects-root-path">—</code>
+              <span class="pill pill-warn hidden" id="root-missing-badge">Chưa tồn tại</span>
+            </div>
+            <div class="root-bar-controls">
+              <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-reset-root">
+                <span data-icon="arrowLeft" data-icon-size="14"></span>
+                <span>Về ~/Documents/TestMation</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-root-edit" aria-expanded="false">
+                <span data-icon="folder" data-icon-size="14"></span>
+                <span>Đổi thư mục</span>
+              </button>
+            </div>
+            <div class="root-edit-form hidden" id="root-edit-form">
+              <input type="text" id="input-projects-root" class="input input-sm" aria-label="Đường dẫn projects_root mới" placeholder="~/Documents/TestMation">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-apply-root">Áp dụng</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-cancel-root-edit">Hủy</button>
+            </div>
+          </div>
+
+          <!-- Search, Filter Chips & Grid/Table Toggle -->
+          <div class="filter-bar">
+            <div class="search-wrap">
+              <span class="search-icon" data-icon="search" data-icon-size="15"></span>
+              <input type="search" id="project-search" class="input" aria-label="Tìm dự án đề cương" placeholder="Tìm tên dự án, môn học, kỳ thi...">
+            </div>
+            <div class="filter-chips" role="group" aria-label="Lọc dự án" id="project-filters">
+              <button type="button" class="chip" data-filter="all" aria-pressed="true">Tất cả</button>
+              <button type="button" class="chip" data-filter="needs_sync" aria-pressed="false">Word chưa Sync</button>
+              <button type="button" class="chip" data-filter="has_unknown" aria-pressed="false">Có [???]</button>
+              <button type="button" class="chip" data-filter="olm" aria-pressed="false">OLM</button>
+              <button type="button" class="chip" data-filter="azota" aria-pressed="false">Azota</button>
+              <button type="button" class="chip" data-filter="testywhere" aria-pressed="false">Testywhere</button>
+            </div>
+            <div class="seg-control" role="group" aria-label="Chế độ hiển thị">
+              <button type="button" class="seg-btn" id="view-grid" aria-pressed="true" aria-label="Xem dạng lưới">
+                <span data-icon="grid" data-icon-size="14"></span>
+                <span>Lưới</span>
+              </button>
+              <button type="button" class="seg-btn" id="view-table" aria-pressed="false" aria-label="Xem dạng bảng">
+                <span data-icon="list" data-icon-size="14"></span>
+                <span>Bảng</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="project-grid" id="project-grid"></div>
+
+          <div class="table-wrap hidden" id="project-table-wrap">
+            <table class="project-table">
+              <thead>
+                <tr>
+                  <th>Dự án</th>
+                  <th>Nền tảng</th>
+                  <th>Trạng thái đồng bộ</th>
+                  <th>Bộ đề</th>
+                  <th>[???]</th>
+                  <th>Hình ảnh / HTML</th>
+                </tr>
+              </thead>
+              <tbody id="project-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state hidden" id="projects-empty" role="status">
+            <div class="empty-icon" data-icon="folder" data-icon-size="22"></div>
+            <h3>Không tìm thấy dự án nào</h3>
+            <p class="muted" id="projects-empty-desc">Tạo dự án đề cương mới hoặc đổi bộ lọc / thư mục projects_root.</p>
+            <div class="inline-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-empty-open-external">
+                <span data-icon="folder" data-icon-size="14"></span>
+                <span>Mở dự án khác</span>
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-empty-new-project">
+                <span data-icon="plus" data-icon-size="14"></span>
+                <span>Tạo dự án mới</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROJECT DETAIL WORKSPACE -->
+        <div id="project-detail-view" class="hidden">
+          <div class="detail-topbar">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-back-projects">
+              <span data-icon="arrowLeft" data-icon-size="15"></span>
+              <span>Danh sách dự án</span>
+            </button>
+            <div class="detail-title-group">
+              <h2 id="detail-project-name">—</h2>
+              <span class="pill pill-primary" id="detail-project-platform">—</span>
+              <span class="pill" id="detail-project-sync">—</span>
+            </div>
+            <div class="detail-open-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-open-folder">
+                <span data-icon="folder" data-icon-size="14"></span>
+                <span>Mở thư mục</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-open-word">
+                <span data-icon="externalLink" data-icon-size="14"></span>
+                <span>Mở Word</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-project-settings">
+                <span data-icon="sliders" data-icon-size="14"></span>
+                <span>Thiết lập</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-rename-project" title="Đổi tên thư mục dự án">
+                <span data-icon="edit" data-icon-size="14"></span>
+                <span>Đổi tên</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-unlink-project" title="Gỡ khỏi danh sách (không xóa file trên máy)">
+                <span data-icon="x" data-icon-size="14"></span>
+                <span>Gỡ khỏi danh sách</span>
+              </button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-delete-project" title="Chuyển cả thư mục dự án vào Thùng rác">
+                <span data-icon="trash" data-icon-size="14"></span>
+                <span>Xóa dự án</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="alert alert-warn hidden" id="unsynced-banner" role="alert">
+            <div class="alert-body">
+              <span data-icon="alertTriangle" data-icon-size="18"></span>
+              <div>
+                <strong>Phát hiện chỉnh sửa trong Word chưa đồng bộ.</strong>
+                <span>Các lệnh Build / Convert / Testywhere sẽ dừng (mã 7) cho tới khi bạn chạy Sync.</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-banner-sync">
+              <span data-icon="sync" data-icon-size="14"></span>
+              <span>Chạy Sync ngay</span>
+            </button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="exam-pills" id="exam-set-pills" role="group" aria-label="Chọn bộ đề"></div>
+              <span class="muted small tabular" id="exam-set-meta"></span>
+            </div>
+            <div class="command-ribbon">
+              <section class="ribbon-band ribbon-word" aria-labelledby="band-word-title">
+                <h3 class="ribbon-title" id="band-word-title">
+                  <span data-icon="fileText" data-icon-size="14"></span>
+                  <span>Đề Word theo mẫu</span>
+                  <span class="ribbon-hint">OLM, Azota</span>
+                </h3>
+                <div class="ribbon-row">
+                  <div class="ribbon-group">
+                    <button type="button" class="btn btn-primary btn-sm" data-job="sync">
+                      <span data-icon="sync" data-icon-size="14"></span>
+                      <span>Sync</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-job="build">
+                      <span data-icon="hammer" data-icon-size="14"></span>
+                      <span>Build .docx</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-job="check">
+                      <span data-icon="shieldCheck" data-icon-size="14"></span>
+                      <span>Check</span>
+                    </button>
+                  </div>
+                  <span class="ribbon-sep" aria-hidden="true"></span>
+                  <div class="ribbon-group">
+                    <button type="button" class="btn btn-secondary btn-sm" data-job="convert" id="btn-job-convert">
+                      <span data-icon="repeat" data-icon-size="14"></span>
+                      <span id="label-job-convert">Convert</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-job="export_md">
+                      <span data-icon="package" data-icon-size="14"></span>
+                      <span>Markdown Nhúng</span>
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-job="preview">
+                      <span data-icon="image" data-icon-size="14"></span>
+                      <span>Dựng bản xem trước</span>
+                    </button>
+                  </div>
+                </div>
+              </section>
+              <section class="ribbon-band ribbon-testywhere" aria-labelledby="band-tw-title">
+                <h3 class="ribbon-title" id="band-tw-title">
+                  <span data-icon="globe" data-icon-size="14"></span>
+                  <span>Trang Testywhere</span>
+                  <span class="ribbon-hint">làm bài trên trình duyệt</span>
+                </h3>
+                <div class="ribbon-row">
+                  <label class="ribbon-field">
+                    <span>Giao diện</span>
+                    <select id="select-lt-theme" class="select select-sm" aria-label="Chọn giao diện Testywhere"></select>
+                  </label>
+                  <button type="button" class="btn btn-accent btn-sm" data-job="testywhere_build">
+                    <span data-icon="globe" data-icon-size="14"></span>
+                    <span>Tạo Testywhere</span>
+                  </button>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="subtabs" id="project-subtabs" role="tablist" aria-label="Chi tiết dự án">
+            <button type="button" class="subtab" role="tab" id="subtab-btn-overview" aria-selected="true" aria-controls="subpanel-overview" data-subtab="overview">
+              <span data-icon="folder" data-icon-size="14"></span>
+              <span>Tổng quan</span>
+            </button>
+            <button type="button" class="subtab" role="tab" id="subtab-btn-ai" aria-selected="false" aria-controls="subpanel-ai" data-subtab="ai" tabindex="-1">
+              <span data-icon="sparkles" data-icon-size="14"></span>
+              <span>Công cụ AI</span>
+            </button>
+            <button type="button" class="subtab" role="tab" id="subtab-btn-report" aria-selected="false" aria-controls="subpanel-report" data-subtab="report" tabindex="-1">
+              <span data-icon="fileText" data-icon-size="14"></span>
+              <span>Báo cáo (report.md)</span>
+            </button>
+            <button type="button" class="subtab" role="tab" id="subtab-btn-preview" aria-selected="false" aria-controls="subpanel-preview" data-subtab="preview" tabindex="-1">
+              <span data-icon="eye" data-icon-size="14"></span>
+              <span>Xem trước</span>
+            </button>
+            <button type="button" class="subtab" role="tab" id="subtab-btn-media" aria-selected="false" aria-controls="subpanel-media" data-subtab="media" tabindex="-1">
+              <span data-icon="image" data-icon-size="14"></span>
+              <span>Hình ảnh &amp; Testywhere</span>
+            </button>
+            <button type="button" class="subtab" role="tab" id="subtab-btn-markdown" aria-selected="false" aria-controls="subpanel-markdown" data-subtab="markdown" tabindex="-1">
+              <span data-icon="code" data-icon-size="14"></span>
+              <span>Nguồn .md</span>
+            </button>
+          </div>
+
+          <!-- Subpanel 1: Overview: the project, a quick description, its files (each opens) and its sources -->
+          <div class="subpanel active" id="subpanel-overview" role="tabpanel" aria-labelledby="subtab-btn-overview">
+            <div class="two-col">
+              <div class="card overview-card">
+                <h3 id="overview-name">—</h3>
+                <p class="overview-summary" id="overview-summary"></p>
+                <h4 class="overview-files-title">Các file</h4>
+                <ul class="overview-files" id="overview-files" aria-label="Các file của đề đang chọn"></ul>
+              </div>
+
+              <div class="card">
+                <h3>Tài liệu nguồn (raw/)</h3>
+                <div class="dropzone" id="raw-dropzone">
+                  <input type="file" id="raw-file-input" multiple accept=".pdf,.docx,.png,.jpg,.jpeg,.webp" class="hidden">
+                  <span data-icon="upload" data-icon-size="22"></span>
+                  <div>Kéo thả PDF, Word, ảnh vào đây hoặc</div>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-pick-raw">Chọn file từ máy</button>
+                  <span class="muted small">Hỗ trợ PDF, DOCX, PNG, JPG, WEBP, không giới hạn dung lượng</span>
+                </div>
+                <!-- Or by path: the server copies the file itself, nothing goes through the browser -->
+                <div class="raw-paths">
+                  <label for="raw-paths-input" class="label-sm">Hoặc dán đường dẫn file trên máy (mỗi dòng một file)</label>
+                  <textarea id="raw-paths-input" class="input raw-paths-input" rows="2" spellcheck="false" placeholder="C:\Users\...\De_thi.pdf"></textarea>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btn-import-raw-paths">
+                    <span data-icon="plus" data-icon-size="14"></span>
+                    <span>Thêm vào raw/</span>
+                  </button>
+                </div>
+                <ul class="file-list" id="raw-file-list"></ul>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Subpanel 2: AI Tools: a ready prompt for Antigravity or Claude Code -->
+          <div class="subpanel" id="subpanel-ai" role="tabpanel" aria-labelledby="subtab-btn-ai">
+            <div class="card ai-tools-card">
+              <h3>Tạo câu lệnh cho AI</h3>
+              <p class="muted small">Tạo nhanh câu lệnh chuẩn kèm đường dẫn dự án để dán vào Antigravity hoặc Claude Code.</p>
+              <div class="form-row">
+                <select id="prompt-preset" class="select" aria-label="Chọn mẫu câu lệnh AI">
+                  <option value="create">Chuyển đổi đề từ file nguồn trong raw/</option>
+                  <option value="fix_q">Sửa một câu cụ thể trong đề</option>
+                  <option value="fix_unknown">Rà soát và xử lý tất cả chỗ [???]</option>
+                  <option value="draw_tikz">Vẽ lại hình minh họa bằng TikZ (tm-tex-img)</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <input type="text" id="prompt-extra" class="input" aria-label="Ghi chú thêm cho AI" placeholder="Ví dụ: Câu 12 — kiểm tra lại đáp án và lời giải">
+              </div>
+              <textarea id="prompt-output" class="textarea" rows="4" readonly aria-label="Câu lệnh đã tạo"></textarea>
+              <div class="card-footer-right">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-prompt">
+                  <span data-icon="copy" data-icon-size="14"></span>
+                  <span>Sao chép câu lệnh</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-run-project-prompt">
+                  <span data-icon="sparkles" data-icon-size="14"></span>
+                  <span>Chạy ngay tại đây</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subpanel 3: Report -->
+          <div class="subpanel" id="subpanel-report" role="tabpanel" aria-labelledby="subtab-btn-report">
+            <div class="card">
+              <div class="card-header">
+                <h3>Báo cáo lần chạy gần nhất (report.md)</h3>
+                <div class="inline-group">
+                  <div class="seg-control" role="group" aria-label="Chế độ xem báo cáo">
+                    <button type="button" class="seg-btn" id="btn-report-rendered" aria-pressed="true">Định dạng</button>
+                    <button type="button" class="seg-btn" id="btn-report-raw" aria-pressed="false">Mã thô</button>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-report">
+                    <span data-icon="copy" data-icon-size="14"></span>
+                    <span>Sao chép</span>
+                  </button>
+                </div>
+              </div>
+              <div class="md-rendered" id="report-rendered"></div>
+              <pre class="code-viewer hidden" id="report-viewer"></pre>
+            </div>
+          </div>
+
+          <!-- Subpanel 3: Preview -->
+          <div class="subpanel" id="subpanel-preview" role="tabpanel" aria-labelledby="subtab-btn-preview">
+            <div class="card">
+              <div class="card-header">
+                <h3>Ảnh xem trước từng trang</h3>
+                <div class="inline-group">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-prev-page" aria-label="Trang trước">
+                    <span data-icon="arrowLeft" data-icon-size="14"></span>
+                  </button>
+                  <span class="small tabular muted" id="preview-page-counter">0 / 0</span>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-next-page" aria-label="Trang sau">
+                    <span data-icon="arrowRight" data-icon-size="14"></span>
+                  </button>
+                  <div class="seg-control" role="group" aria-label="Thu phóng trang">
+                    <button type="button" class="seg-btn" data-zoom="fit" aria-pressed="true">Vừa khung</button>
+                    <button type="button" class="seg-btn" data-zoom="100" aria-pressed="false">100%</button>
+                    <button type="button" class="seg-btn" data-zoom="140" aria-pressed="false">140%</button>
+                  </div>
+                </div>
+              </div>
+              <div class="preview-layout">
+                <div class="preview-thumbs" id="preview-thumbs"></div>
+                <div class="preview-stage" id="preview-stage">
+                  <p class="muted">Chưa có ảnh xem trước. Bấm "Dựng bản xem trước" ở thanh công cụ phía trên.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subpanel 4: Media & Testywhere -->
+          <div class="subpanel" id="subpanel-media" role="tabpanel" aria-labelledby="subtab-btn-media">
+            <div class="card">
+              <h3>Trang Testywhere đã dựng (testywhere/)</h3>
+              <div class="lt-list" id="lt-file-list"></div>
+            </div>
+            <div class="card">
+              <h3>Thư viện hình ảnh &amp; mã nguồn (media/)</h3>
+              <div class="media-grid" id="media-grid"></div>
+            </div>
+          </div>
+
+          <!-- Subpanel 5: Markdown source -->
+          <div class="subpanel" id="subpanel-markdown" role="tabpanel" aria-labelledby="subtab-btn-markdown">
+            <div class="card">
+              <div class="card-header">
+                <h3 id="md-source-title">Markdown</h3>
+                <div class="inline-group">
+                  <input type="search" id="md-search" class="input input-sm" aria-label="Tìm trong file Markdown" placeholder="Tìm trong file .md...">
+                  <button type="button" class="chip" id="btn-md-only-unknown" aria-pressed="false">Chỉ hiện [???]</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-md">
+                    <span data-icon="copy" data-icon-size="14"></span>
+                    <span>Sao chép</span>
+                  </button>
+                </div>
+              </div>
+              <div class="code-lines" id="md-viewer"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1B: AI PROMPT RUNNER -->
+      <section class="tab-panel" id="tab-prompts" role="tabpanel" aria-labelledby="nav-tab-prompts">
+        <div class="panel-header">
+          <div>
+            <h1>Chạy câu lệnh AI</h1>
+            <p class="muted">Chạy trực tiếp câu lệnh TestMation bằng Antigravity CLI hoặc Claude Code CLI đã cài trên máy, không cần khóa API riêng.</p>
+          </div>
+          <div class="header-actions" id="prompt-agents-pills"></div>
+        </div>
+
+        <div class="prompt-workbench">
+          <div>
+            <div class="card">
+              <div class="card-header">
+                <div class="seg-control" id="prompt-agent-seg" role="group" aria-label="Chọn trợ lý AI">
+                  <button type="button" class="seg-btn" data-agent="agy" aria-pressed="true">Antigravity CLI</button>
+                  <button type="button" class="seg-btn" data-agent="claude" aria-pressed="false">Claude Code CLI</button>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-agents">
+                  <span data-icon="refresh" data-icon-size="14"></span>
+                  <span>Quét lại CLI</span>
+                </button>
+              </div>
+              <p class="prompt-auth-hint hidden" id="prompt-auth-hint" role="status"></p>
+
+              <div class="prompt-config-grid">
+                <label class="field" style="margin-bottom:0">
+                  <span>Ngữ cảnh dự án</span>
+                  <select id="prompt-project-select" class="select select-sm"></select>
+                </label>
+                <label class="field" style="margin-bottom:0">
+                  <span>Chế độ quyền</span>
+                  <select id="prompt-mode-select" class="select select-sm"></select>
+                </label>
+                <label class="field" style="margin-bottom:0">
+                  <span>Mô hình</span>
+                  <select id="prompt-model-select" class="select select-sm"></select>
+                </label>
+                <label class="field" style="margin-bottom:0">
+                  <span>Mức suy luận</span>
+                  <select id="prompt-effort-select" class="select select-sm">
+                    <option value="">Mặc định</option>
+                    <option value="low">Thấp (nhanh)</option>
+                    <option value="medium">Trung bình</option>
+                    <option value="high">Cao (kỹ)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>Soạn yêu cầu</h3>
+                <div class="skill-chips" id="prompt-skill-chips" role="group" aria-label="Chèn nhanh skill TestMation">
+                  <button type="button" class="chip" data-skill="tm-create">/tm-create</button>
+                  <button type="button" class="chip" data-skill="tm-tex-img">/tm-tex-img</button>
+                  <button type="button" class="chip" data-skill="tm-plot">/tm-plot</button>
+                  <button type="button" class="chip" data-skill="tm-animate">/tm-animate</button>
+                  <button type="button" class="chip" data-skill="tm-doc-scan">/tm-doc-scan</button>
+                  <button type="button" class="chip" data-skill="tm-testywhere">/tm-testywhere</button>
+                  <button type="button" class="chip" data-skill="tm-setting">/tm-setting</button>
+                </div>
+              </div>
+
+              <div class="thread-bar hidden" id="prompt-thread-bar">
+                <span class="inline-group">
+                  <span data-icon="repeat" data-icon-size="14"></span>
+                  <span>Đang nối tiếp hội thoại: <code id="prompt-thread-id">—</code></span>
+                </span>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-new-thread">Hội thoại mới</button>
+              </div>
+
+              <textarea id="prompt-input" class="textarea" rows="5" aria-label="Câu lệnh gửi cho AI" placeholder="Nhập yêu cầu cho TestMation (vd: /tm-create chuyển đề trong raw/, hoặc sửa câu 12, vẽ hình TikZ...). Kéo thả, dán ảnh hoặc bấm Đính kèm tệp. Nhấn Ctrl+Enter để chạy."></textarea>
+
+              <div class="prompt-attachments hidden" id="prompt-attachments" aria-label="Tệp đính kèm"></div>
+
+              <div class="prompt-composer-footer">
+                <div class="inline-group">
+                  <input type="file" id="prompt-file-input" class="hidden" multiple accept=".pdf,.docx,.doc,.png,.jpg,.jpeg,.webp,.gif,.svg,.md,.txt,.csv,.json,.tex,.py,.zip,.xlsx">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-attach-prompt-files" title="Đính kèm PDF, Word, ảnh hoặc tệp dữ liệu">
+                    <span data-icon="paperclip" data-icon-size="14"></span>
+                    <span>Đính kèm tệp</span>
+                  </button>
+                  <span class="muted small">Phím tắt: <kbd>Ctrl+Enter</kbd> để chạy ngay</span>
+                </div>
+                <div class="inline-group">
+                  <button type="button" class="btn btn-danger-ghost btn-sm hidden" id="btn-cancel-prompt">
+                    <span data-icon="stop" data-icon-size="14"></span>
+                    <span>Dừng ngay</span>
+                  </button>
+                  <button type="button" class="btn btn-primary" id="btn-run-prompt">
+                    <span data-icon="send" data-icon-size="15"></span>
+                    <span>Chạy câu lệnh</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="prompt-output-card">
+              <div class="card-header">
+                <div class="inline-group">
+                  <span class="job-spinner hidden" id="prompt-spinner" aria-hidden="true"></span>
+                  <h3>Phản hồi trực tiếp</h3>
+                  <span class="pill" id="prompt-status-pill">Sẵn sàng</span>
+                  <span class="muted small tabular" id="prompt-elapsed"></span>
+                </div>
+                <div class="inline-group">
+                  <span class="muted small tabular" id="prompt-usage"></span>
+                  <div class="seg-control" role="group" aria-label="Chế độ xem phản hồi">
+                    <button type="button" class="seg-btn" id="btn-pout-rendered" aria-pressed="true">Định dạng</button>
+                    <button type="button" class="seg-btn" id="btn-pout-raw" aria-pressed="false">Mã thô</button>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-pout">
+                    <span data-icon="copy" data-icon-size="14"></span>
+                    <span>Sao chép</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="prompt-steps-log hidden" id="prompt-steps"></div>
+              <div class="prompt-response-box">
+                <div class="md-rendered" id="prompt-response-rendered">
+                  <p class="muted">Nhập câu lệnh phía trên rồi bấm <strong>Chạy câu lệnh</strong> để theo dõi AI thực thi theo thời gian thực.</p>
+                </div>
+                <pre class="code-viewer hidden" id="prompt-response-raw"></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Câu lệnh gần đây</h3>
+              <div class="inline-group">
+                <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-clear-history" title="Xoá toàn bộ lịch sử câu lệnh">
+                  <span data-icon="trash" data-icon-size="14"></span>
+                  <span>Xoá lịch sử</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-history" title="Tải lại lịch sử">
+                  <span data-icon="refresh" data-icon-size="14"></span>
+                </button>
+              </div>
+            </div>
+            <div class="history-list" id="prompt-history-list">
+              <p class="muted small">Chưa chạy câu lệnh nào.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: SETTINGS -->
+      <section class="tab-panel" id="tab-settings" role="tabpanel" aria-labelledby="nav-tab-settings">
+        <div class="panel-header">
+          <div>
+            <h1>Thiết lập TestMation</h1>
+            <p class="muted">Đồng bộ hai chiều qua <code>config set</code> giữa plugin và <code>~/.testmation/tm_settings.json</code>.</p>
+          </div>
+        </div>
+
+        <div class="settings-sticky-bar hidden" id="settings-dirty-bar" role="status" aria-live="polite">
+          <strong id="settings-dirty-label">0 mục chưa lưu</strong>
+          <div class="inline-group">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-settings-discard">Hoàn tác</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-settings-save">Lưu thay đổi</button>
+          </div>
+        </div>
+
+        <div id="settings-groups" class="settings-groups"></div>
+      </section>
+
+      <!-- TAB 3: TEMPLATES & WORD -->
+      <section class="tab-panel" id="tab-templates" role="tabpanel" aria-labelledby="nav-tab-templates">
+        <div class="panel-header">
+          <div>
+            <h1>Mẫu nền tảng &amp; File Word mẫu</h1>
+            <p class="muted">Quản lý bộ quy ước OLM / Azota và file <code>reference.docx</code> định dạng Word.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" id="btn-check-all-templates">
+              <span data-icon="shieldCheck" data-icon-size="15"></span>
+              <span>Kiểm tra tất cả mẫu</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h3>Mẫu nền tảng đã nạp</h3>
+              <div class="inline-group">
+                <button type="button" class="btn btn-secondary btn-sm" data-official-tpl="olm">Tải OLM chính thức</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-official-tpl="azota">Tải Azota chính thức</button>
+              </div>
+            </div>
+            <div id="templates-list" class="stack-list"></div>
+
+            <div class="divider"></div>
+            <h4>Nạp mẫu từ thư mục hoặc file .zip trên máy</h4>
+            <div class="form-row">
+              <input type="text" id="input-tpl-source" class="input" aria-label="Đường dẫn thư mục mẫu hoặc zip" placeholder="Đường dẫn thư mục mẫu hoặc file .zip">
+              <label class="checkbox-inline"><input type="checkbox" id="chk-tpl-replace"> Ghi đè</label>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-tpl-source">Nạp mẫu</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>File Word mẫu định dạng (reference_docx)</h3>
+            <div id="word-templates-list" class="stack-list"></div>
+
+            <div class="divider"></div>
+            <h4>Quy trình chỉnh phông &amp; cỡ chữ Word</h4>
+            <p class="muted small">1. Chép mẫu mặc định ra ngoài → 2. Sửa 5 kiểu đoạn trong Microsoft Word → 3. Nạp file .docx đã sửa vào đây.</p>
+            <div class="form-row">
+              <input type="text" id="input-word-copy-name" class="input" aria-label="Tên file Word mẫu mới" placeholder="Tên mẫu mới (vd: truong_thpt)">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-word-tpl">Chép ra (template copy)</button>
+            </div>
+            <div class="form-row">
+              <input type="text" id="input-word-add-path" class="input" aria-label="Đường dẫn file docx đã sửa" placeholder="Đường dẫn tới file .docx đã chỉnh sửa">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-add-word-tpl">Nạp file Word</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: THEME STUDIO -->
+      <section class="tab-panel" id="tab-studio" role="tabpanel" aria-labelledby="nav-tab-studio">
+        <div class="panel-header">
+          <div>
+            <h1>Giao diện Testywhere</h1>
+            <p class="muted">Chỉnh màu nền sáng/tối, xem ngay chữ có đủ rõ trên nền không, rồi đóng gói thành file <code>.zip</code>.</p>
+          </div>
+        </div>
+
+        <div class="card" id="themes-card">
+          <div class="card-header">
+            <h3>Giao diện hiện có</h3>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-upload-theme">
+              <span data-icon="upload" data-icon-size="14"></span>
+              <span>Nạp giao diện .zip</span>
+            </button>
+            <input type="file" id="input-upload-theme" accept=".zip,application/zip" hidden>
+          </div>
+          <div id="themes-grid" class="themes-grid"></div>
+          <p class="theme-drop-hint muted small">Hoặc kéo file .zip của giao diện thả vào khung này. Giao diện được kiểm tra trước khi cài.</p>
+        </div>
+
+        <div class="studio-layout">
+          <div class="card">
+            <div class="card-header">
+              <h3>Trình chỉnh màu &amp; thông tin giao diện</h3>
+              <div class="inline-group">
+                <label class="label-sm" for="studio-base">Nạp từ:</label>
+                <select id="studio-base" class="select select-sm"></select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <label class="field">
+                <span>Mã giao diện (a-z, 0-9, _, -)</span>
+                <input type="text" id="studio-name" class="input" placeholder="vd: xanh-la-toi">
+              </label>
+              <label class="field">
+                <span>Tên hiển thị</span>
+                <input type="text" id="studio-title" class="input" placeholder="Xanh Ngọc Học Thuật">
+              </label>
+              <label class="field">
+                <span>Tác giả</span>
+                <input type="text" id="studio-author" class="input" placeholder="Tên tác giả">
+              </label>
+              <label class="field">
+                <span>Mô tả ngắn</span>
+                <input type="text" id="studio-desc" class="input" placeholder="Giao diện tùy chỉnh">
+              </label>
+            </div>
+
+            <div class="studio-mode-bar">
+              <div class="seg-control" id="studio-scheme-tabs" role="group" aria-label="Chế độ màu đang chỉnh">
+                <button type="button" class="seg-btn" data-scheme="light" aria-pressed="true">
+                  <span data-icon="sun" data-icon-size="14"></span>
+                  <span>Nền sáng</span>
+                </button>
+                <button type="button" class="seg-btn" data-scheme="dark" aria-pressed="false">
+                  <span data-icon="moon" data-icon-size="14"></span>
+                  <span>Nền tối</span>
+                </button>
+              </div>
+              <label class="checkbox-inline">
+                <input type="checkbox" id="studio-enable-dark" checked>
+                <span>Hỗ trợ nền tối</span>
+              </label>
+            </div>
+
+            <div id="studio-color-groups"></div>
+
+            <div class="studio-footer">
+              <label class="checkbox-inline">
+                <input type="checkbox" id="studio-set-active" checked>
+                <span>Chọn làm giao diện mặc định sau khi cài</span>
+              </label>
+              <button type="button" class="btn btn-primary" id="btn-studio-install">
+                <span data-icon="package" data-icon-size="15"></span>
+                <span>Đóng gói &amp; Cài đặt</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card studio-preview-card">
+            <div class="card-header">
+              <h3>Mô phỏng trực tiếp</h3>
+              <div class="seg-control" role="group" aria-label="Khung thiết bị mô phỏng">
+                <button type="button" class="seg-btn" id="sim-desktop" aria-pressed="true" aria-label="Khung máy tính">
+                  <span data-icon="monitor" data-icon-size="14"></span>
+                  <span>Máy tính</span>
+                </button>
+                <button type="button" class="seg-btn" id="sim-mobile" aria-pressed="false" aria-label="Khung điện thoại 375px">
+                  <span data-icon="smartphone" data-icon-size="14"></span>
+                  <span>375px</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="contrast-bar" id="studio-contrast-bar" aria-live="polite"></div>
+
+            <div class="sim-frame" id="sim-frame">
+              <div class="lt-mock" id="studio-mock">
+                <div class="lt-mock-header">
+                  <div>
+                    <div class="lt-mock-part">PHẦN 1: TRẮC NGHIỆM NHIỀU LỰA CHỌN</div>
+                    <div class="lt-mock-title" id="mock-title">Đề thi thử Toán 12 — Học kỳ 1</div>
+                  </div>
+                  <div class="lt-mock-timer">44:18</div>
+                </div>
+                <div class="lt-mock-body">
+                  <div class="lt-mock-q"><strong>Câu 1.</strong> Giá trị lớn nhất của hàm số y = -x² + 4x + 1 trên đoạn [0; 3] bằng</div>
+                  <div class="lt-mock-choices">
+                    <div class="lt-choice"><strong>A.</strong> 1</div>
+                    <div class="lt-choice picked"><strong>B.</strong> 5 (Đang chọn)</div>
+                    <div class="lt-choice ok"><strong>C.</strong> 5 (Đáp án đúng)</div>
+                    <div class="lt-choice bad"><strong>D.</strong> 4 (Phương án sai)</div>
+                  </div>
+                  <div class="lt-mock-actions">
+                    <button class="lt-btn-primary" type="button">Nộp bài</button>
+                    <button class="lt-btn-accent" type="button">Xem lời giải</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4B: TESTYWHERE SETTINGS (the settings of the test page, apart from the exam ones) -->
+      <section class="tab-panel" id="tab-twsettings" role="tabpanel" aria-labelledby="nav-tab-twsettings">
+        <div class="panel-header">
+          <div>
+            <h1>Thiết lập Testywhere</h1>
+            <p class="muted">Trang thi không cần mạng: có tạo trang hay không, giao diện, ngôn ngữ và đề con ngẫu nhiên.</p>
+          </div>
+        </div>
+
+        <div class="settings-sticky-bar hidden" id="tw-settings-dirty-bar" role="status" aria-live="polite">
+          <strong id="tw-settings-dirty-label">0 mục chưa lưu</strong>
+          <div class="inline-group">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-tw-settings-discard">Hoàn tác</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-tw-settings-save">Lưu thay đổi</button>
+          </div>
+        </div>
+
+        <div id="tw-settings-groups" class="settings-groups"></div>
+      </section>
+
+      <!-- TAB 5: SYSTEM HEALTH -->
+      <section class="tab-panel" id="tab-system" role="tabpanel" aria-labelledby="nav-tab-system">
+        <div class="panel-header">
+          <div>
+            <h1>Kiểm tra hệ thống &amp; Môi trường</h1>
+            <p class="muted">Trạng thái công cụ trên máy đọc trực tiếp từ lệnh <code>setup --json</code>.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" id="btn-desktop-shortcut">
+              <span data-icon="monitor" data-icon-size="14"></span>
+              <span>Tạo shortcut Desktop</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-recheck-system">
+              <span data-icon="refresh" data-icon-size="14"></span>
+              <span>Kiểm tra lại</span>
+            </button>
+          </div>
+        </div>
+        <div id="system-summary" class="card"></div>
+        <div id="system-tools-grid" class="tools-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- LIVE JOB CONSOLE DRAWER -->
+  <div class="job-drawer collapsed" id="job-drawer" aria-label="Nhật ký lệnh">
+    <button type="button" class="job-drawer-header" id="job-drawer-toggle" aria-expanded="false" aria-controls="job-log">
+      <span class="inline-group">
+        <span class="job-spinner hidden" id="job-spinner" aria-hidden="true"></span>
+        <span data-icon="terminal" data-icon-size="15"></span>
+        <strong id="job-title">Nhật ký lệnh</strong>
+        <span class="pill" id="job-status-pill">Sẵn sàng</span>
+      </span>
+      <span class="inline-group">
+        <span class="muted small" id="job-hint"></span>
+        <span id="drawer-chevron" data-icon="chevronUp" data-icon-size="16"></span>
+      </span>
+    </button>
+    <pre class="job-log" id="job-log" role="log" aria-live="polite"></pre>
+  </div>
+
+  <!-- MODAL: NEW PROJECT -->
+  <!-- Right-click menu of a project (filled by app.js) -->
+  <div class="ctx-menu hidden" id="project-menu" role="menu" aria-label="Thao tác với dự án"></div>
+
+  <!-- MODAL: PROJECT SETTINGS -->
+  <div class="modal-backdrop hidden" id="modal-project-settings">
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modal-project-settings-title">
+      <div class="card-header">
+        <h3 id="modal-project-settings-title">Thiết lập dự án</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modal-project-settings" aria-label="Đóng hộp thoại">
+          <span data-icon="x" data-icon-size="16"></span>
+        </button>
+      </div>
+      <p class="project-settings-name" id="project-settings-name"></p>
+      <dl class="project-facts" id="project-settings-facts"></dl>
+      <label class="field">
+        <span>File Word mẫu dùng khi Build .docx</span>
+        <select id="select-project-word" class="select"></select>
+      </label>
+      <p class="muted small">Nền tảng, mẫu và bộ đề chính do Convert và Build ghi lại, nên chỉ hiện để xem.
+        Thêm file Word mẫu ở trang Mẫu &amp; Word.</p>
+      <div class="card-footer-right">
+        <button type="button" class="btn btn-ghost" data-close-modal="modal-project-settings">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btn-save-project-settings">Lưu thiết lập</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-new-project">
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modal-new-project-title">
+      <div class="card-header">
+        <h3 id="modal-new-project-title">Tạo dự án đề cương mới</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modal-new-project" aria-label="Đóng hộp thoại">
+          <span data-icon="x" data-icon-size="16"></span>
+        </button>
+      </div>
+      <label class="field">
+        <span>Tên thư mục dự án (cho phép tiếng Việt &amp; khoảng trắng)</span>
+        <input type="text" id="input-new-project-name" class="input" placeholder="vd: Toan_12_GiuaKy1">
+      </label>
+      <label class="field">
+        <span>Mẫu nền tảng</span>
+        <select id="select-new-project-tpl" class="select"></select>
+      </label>
+      <div class="card-footer-right">
+        <button type="button" class="btn btn-ghost" data-close-modal="modal-new-project">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-new-project">Tạo dự án</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: OPEN EXTERNAL PROJECT -->
+  <div class="modal-backdrop hidden" id="modal-open-external">
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modal-open-external-title">
+      <div class="card-header">
+        <h3 id="modal-open-external-title">Mở dự án có sẵn ở nơi khác</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modal-open-external" aria-label="Đóng hộp thoại">
+          <span data-icon="x" data-icon-size="16"></span>
+        </button>
+      </div>
+      <label class="field">
+        <span>Đường dẫn thư mục dự án (chứa .testmation/project.json)</span>
+        <div class="form-row">
+          <input type="text" id="input-external-project-path" class="input" placeholder="D:\DeThi\Toan_12_GK1">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-pick-external-folder">
+            <span data-icon="folder" data-icon-size="14"></span>
+            <span>Chọn thư mục</span>
+          </button>
+        </div>
+      </label>
+      <p class="muted small">Thư mục gốc giữ nguyên tại chỗ, không sao chép hay di chuyển file. Bạn có thể gỡ khỏi danh sách bất cứ lúc nào.</p>
+      <div class="card-footer-right">
+        <button type="button" class="btn btn-ghost" data-close-modal="modal-open-external">Hủy</button>
+        <button type="button" class="btn btn-primary" id="btn-confirm-open-external">Mở dự án</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SOURCE CODE VIEWER -->
+  <div class="modal-backdrop hidden" id="modal-code-viewer">
+    <div class="modal modal-lg card" role="dialog" aria-modal="true" aria-labelledby="modal-code-title">
+      <div class="card-header">
+        <h3 id="modal-code-title">Mã nguồn</h3>
+        <div class="inline-group">
+          <button type="button" class="btn btn-ghost btn-sm" id="btn-modal-copy-code">
+            <span data-icon="copy" data-icon-size="14"></span>
+            <span>Sao chép</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modal-code-viewer" aria-label="Đóng hộp thoại">
+            <span data-icon="x" data-icon-size="16"></span>
+          </button>
+        </div>
+      </div>
+      <pre class="code-viewer" id="modal-code-content"></pre>
+    </div>
+  </div>
+
+  <!-- MODAL: COMMAND PALETTE (Ctrl+K) -->
+  <div class="modal-backdrop hidden" id="modal-cmdk">
+    <div class="modal card" role="dialog" aria-modal="true" aria-labelledby="modal-cmdk-title">
+      <div class="card-header">
+        <h3 id="modal-cmdk-title">Bảng lệnh nhanh</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal="modal-cmdk" aria-label="Đóng bảng lệnh nhanh">
+          <span data-icon="x" data-icon-size="16"></span>
+        </button>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon" data-icon="search" data-icon-size="15"></span>
+        <input type="search" id="cmdk-input" class="input" aria-label="Tìm dự án hoặc lệnh" placeholder="Nhập tên dự án, tab hoặc lệnh...">
+      </div>
+      <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/icons.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/bootstrap.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
