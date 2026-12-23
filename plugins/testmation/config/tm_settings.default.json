@@ -1,0 +1,13 @@
+{
+  "language": "vi",
+  "projects_root": "~/Documents/TestMation",
+  "platform": "",
+  "extra_platforms": [],
+  "merge_sources": "one",
+  "tex_engine": "pdflatex",
+  "testywhere": {
+    "theme": "default",
+    "subexam": {},
+    "language": "vi"
+  }
+}
