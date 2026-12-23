@@ -199,6 +199,7 @@
     footer_res_h: "Resources",
     footer_plugin_doc: "Plugin Docs",
     footer_lic_h: "License",
+    footer_contact_h: "Contact",
     footer_note: "Open Source · Windows 10/11",
     btn_close: "Close",
   };

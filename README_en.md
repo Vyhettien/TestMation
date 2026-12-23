@@ -210,3 +210,7 @@ The project uses two licenses:
 
 - **GNU AGPLv3** ([LICENSE](LICENSE)): covers the whole project, except the Testywhere themes.
 - **SIL Open Font License 1.1 (OFL)**: covers the fonts in the Testywhere themes (`plugins/testmation/testywhere/themes/`, `testywhere-themes/`) and the `vercel/` website. Copyright details for each font are in the `OFL.txt` or `README.md` file in every `fonts/` folder.
+
+## 7. Contact
+
+- Email: [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)

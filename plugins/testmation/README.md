@@ -478,6 +478,10 @@ Plugin dùng hai giấy phép:
   (`testywhere/themes/`). Thông tin bản quyền của từng font nằm trong file `OFL.txt` ở mỗi thư mục
   `fonts/`.
 
+### Liên hệ
+
+- Email: [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)
+
 ---
 
 # English
@@ -928,3 +932,7 @@ The plugin uses two licenses:
 - **SIL Open Font License 1.1 (OFL)**: covers the fonts in the Testywhere themes
   (`testywhere/themes/`). Copyright details for each font are in the `OFL.txt` file in every
   `fonts/` folder.
+
+### Contact
+
+- Email: [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)

@@ -28,3 +28,7 @@ Then open `http://localhost:4173`.
 2. Set **Root Directory** to `vercel`.
 3. Leave **Build Command** empty and **Output Directory** empty (static site).
 4. Deploy.
+
+## Contact
+
+- Email: [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)
