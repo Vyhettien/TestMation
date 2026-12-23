@@ -199,6 +199,8 @@ The table below lists only the main folders you need to know. The other folders 
 | `cloud-template/` | Prompt files to download and attach in a web AI (Way A) |
 | `plugins/testmation/` | Plugin for Claude Code and Antigravity (Way B) |
 | `agent-template/` | Official OLM and Azota exam templates; the plugin loads them from here when you need one |
+| `testywhere-themes/` | Sample themes for Testywhere offline test pages (including `default/` for reference and customization) |
+| `vercel/` | Multi-page static TestMation website ready to deploy on Vercel |
 | `tutorial/` | Step-by-step illustrated guides |
 | `test-exams/` | Sample exams for trying out the tool: the Ministry of Education's 2025 reference exams (12 subjects, in PDF and Word) |
 
@@ -207,4 +209,4 @@ The table below lists only the main folders you need to know. The other folders 
 The project uses two licenses:
 
 - **GNU AGPLv3** ([LICENSE](LICENSE)): covers the whole project, except the Testywhere themes.
-- **SIL Open Font License 1.1 (OFL)**: covers the fonts in the Testywhere themes (`plugins/testmation/testywhere/themes/`). Copyright details for each font are in the `OFL.txt` file in every `fonts/` folder.
+- **SIL Open Font License 1.1 (OFL)**: covers the fonts in the Testywhere themes (`plugins/testmation/testywhere/themes/`, `testywhere-themes/`) and the `vercel/` website. Copyright details for each font are in the `OFL.txt` or `README.md` file in every `fonts/` folder.
