@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "name": "Default",
+  "description": "Two looks: TestMation, the page's own blue look from Template-To-Test, and Leaf, teal on warm paper.",
+  "author": "Template-To-Test",
+  "version": "2.0",
+  "subthemes": [
+    "testmation",
+    "leaf"
+  ]
+}

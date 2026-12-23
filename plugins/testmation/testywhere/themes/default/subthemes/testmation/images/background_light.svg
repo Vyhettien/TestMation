@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <style>
+      .stroke {
+        fill: none;
+        stroke: #3e5bde;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .fill-solid {
+        fill: #3e5bde;
+        stroke: #3e5bde;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .fill-soft {
+        fill: #3e5bde;
+        fill-opacity: 0.18;
+        stroke: #3e5bde;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .dot {
+        fill: #3e5bde;
+      }
+    </style>
+
+    <!-- Họa tiết lặp Seamless (Micro-pattern) nghiêng 45 độ -->
+    <!-- Để chỉnh họa tiết nhỏ hơn hoặc to hơn nữa, chỉ cần thay đổi scale(0.65) bên dưới -->
+    <pattern id="study-micro-pattern" width="220" height="220" patternUnits="userSpaceOnUse" patternTransform="rotate(-45) scale(0.65)">
+      
+      <!-- 1. Sách mở (Open Book) -->
+      <g transform="translate(18, 18)">
+        <path class="fill-soft" d="M2,6 Q14,2 24,8 Q34,2 46,6 L46,34 Q34,30 24,36 Q14,30 2,34 Z" />
+        <line class="stroke" x1="24" y1="8" x2="24" y2="36" />
+        <line class="stroke" x1="7" y1="13" x2="19" y2="15" />
+        <line class="stroke" x1="7" y1="19" x2="19" y2="21" />
+        <line class="stroke" x1="7" y1="25" x2="19" y2="27" />
+        <line class="stroke" x1="29" y1="15" x2="41" y2="13" />
+        <line class="stroke" x1="29" y1="21" x2="41" y2="19" />
+        <line class="stroke" x1="29" y1="27" x2="41" y2="25" />
+      </g>
+
+      <!-- 2. Mũ tốt nghiệp (Graduation Cap) -->
+      <g transform="translate(88, 14)">
+        <polygon class="fill-solid" points="22,4 42,13 22,22 2,13" />
+        <path class="fill-soft" d="M10,17 L10,27 Q22,33 34,27 L34,17" />
+        <polyline class="stroke" points="38,15 41,26 39,30" />
+        <circle class="dot" cx="39" cy="30" r="1.8" />
+      </g>
+
+      <!-- 3. Vở lò xo (Spiral Notebook) -->
+      <g transform="translate(158, 16)">
+        <rect class="fill-soft" x="6" y="2" width="28" height="36" rx="3" />
+        <rect class="stroke" x="13" y="9" width="14" height="8" rx="1" />
+        <line class="stroke" x1="3" y1="7" x2="8" y2="7" />
+        <line class="stroke" x1="3" y1="13" x2="8" y2="13" />
+        <line class="stroke" x1="3" y1="19" x2="8" y2="19" />
+        <line class="stroke" x1="3" y1="25" x2="8" y2="25" />
+        <line class="stroke" x1="3" y1="31" x2="8" y2="31" />
+        <line class="stroke" x1="13" y1="23" x2="27" y2="23" />
+        <line class="stroke" x1="13" y1="28" x2="24" y2="28" />
+      </g>
+
+      <!-- 4. Bút chì (Pencil) -->
+      <g transform="translate(14, 78)">
+        <rect class="fill-soft" x="2" y="10" width="32" height="10" />
+        <polygon class="stroke" points="34,10 44,15 34,20" />
+        <polygon class="fill-solid" points="40,13 44,15 40,17" />
+        <rect class="fill-solid" x="-3" y="10" width="5" height="10" rx="1" />
+        <line class="stroke" x1="8" y1="13" x2="30" y2="13" />
+        <line class="stroke" x1="8" y1="17" x2="30" y2="17" />
+      </g>
+
+      <!-- 5. Thước kẻ (Ruler) -->
+      <g transform="translate(76, 68)">
+        <rect class="fill-soft" x="2" y="8" width="46" height="14" rx="1.5" />
+        <line class="stroke" x1="9" y1="8" x2="9" y2="14" />
+        <line class="stroke" x1="16" y1="8" x2="16" y2="12" />
+        <line class="stroke" x1="23" y1="8" x2="23" y2="14" />
+        <line class="stroke" x1="30" y1="8" x2="30" y2="12" />
+        <line class="stroke" x1="37" y1="8" x2="37" y2="14" />
+        <line class="stroke" x1="44" y1="8" x2="44" y2="12" />
+      </g>
+
+      <!-- 6. Máy tính bỏ túi (Calculator) -->
+      <g transform="translate(146, 72)">
+        <rect class="fill-soft" x="4" y="2" width="28" height="38" rx="3" />
+        <rect class="fill-solid" x="8" y="6" width="20" height="8" rx="1" />
+        <circle class="dot" cx="10" cy="20" r="1.5" />
+        <circle class="dot" cx="16" cy="20" r="1.5" />
+        <circle class="dot" cx="22" cy="20" r="1.5" />
+        <circle class="dot" cx="26" cy="20" r="1.5" />
+        <circle class="dot" cx="10" cy="26" r="1.5" />
+        <circle class="dot" cx="16" cy="26" r="1.5" />
+        <circle class="dot" cx="22" cy="26" r="1.5" />
+        <circle class="dot" cx="26" cy="26" r="1.5" />
+        <circle class="dot" cx="10" cy="32" r="1.5" />
+        <circle class="dot" cx="16" cy="32" r="1.5" />
+        <rect class="fill-solid" x="21" y="30.5" width="6.5" height="3" rx="0.8" />
+      </g>
+
+      <!-- 7. Sách bìa cứng đóng (Closed Hardcover Book) -->
+      <g transform="translate(188, 76)">
+        <rect class="fill-solid" x="2" y="2" width="24" height="32" rx="2" />
+        <rect fill="#ffffff" stroke="#3e5bde" stroke-width="1.5" x="7" y="7" width="14" height="7" rx="1" />
+        <path class="stroke" d="M2,30 L24,30" />
+      </g>
+
+      <!-- 8. Kính lúp (Magnifying Glass) -->
+      <g transform="translate(20, 122)">
+        <circle class="fill-soft" cx="14" cy="14" r="10" />
+        <path class="stroke" d="M10,9 A6,6 0 0,1 18,9" />
+        <line class="stroke" x1="21" y1="21" x2="31" y2="31" stroke-width="3.5" />
+      </g>
+
+      <!-- 9. Bóng đèn ý tưởng (Lightbulb) -->
+      <g transform="translate(76, 114)">
+        <path class="fill-soft" d="M10,22 C6,18 6,8 16,8 C26,8 26,18 22,22 L20,27 L12,27 Z" />
+        <rect class="fill-solid" x="12" y="27" width="8" height="4" rx="1" />
+        <line class="stroke" x1="16" y1="2" x2="16" y2="5" />
+        <line class="stroke" x1="5" y1="9" x2="8" y2="11" />
+        <line class="stroke" x1="27" y1="9" x2="24" y2="11" />
+      </g>
+
+      <!-- 10. Compa vẽ hình (Drawing Compass) -->
+      <g transform="translate(118, 122)">
+        <circle class="fill-solid" cx="16" cy="5" r="2.5" />
+        <line class="stroke" x1="16" y1="2" x2="16" y2="5" />
+        <line class="stroke" x1="15" y1="7" x2="6" y2="32" />
+        <line class="stroke" x1="17" y1="7" x2="26" y2="32" />
+        <line class="stroke" x1="9" y1="20" x2="23" y2="20" />
+      </g>
+
+      <!-- 11. Đồng hồ báo thức (Alarm Clock) -->
+      <g transform="translate(166, 126)">
+        <circle class="fill-soft" cx="18" cy="18" r="12" />
+        <path class="fill-solid" d="M6,9 A4,4 0 0,1 12,5 Z" />
+        <path class="fill-solid" d="M30,9 A4,4 0 0,0 24,5 Z" />
+        <polyline class="stroke" points="18,11 18,18 23,18" />
+        <line class="stroke" x1="10" y1="29" x2="7" y2="33" />
+        <line class="stroke" x1="26" y1="29" x2="29" y2="33" />
+      </g>
+
+      <!-- 12. Quả địa cầu (Globe) -->
+      <g transform="translate(16, 172)">
+        <circle class="fill-soft" cx="16" cy="16" r="11" />
+        <path class="fill-solid" d="M11,9 Q16,12 14,18 Q11,22 8,19 Z" />
+        <path class="fill-solid" d="M19,11 Q24,14 22,21 Q19,20 19,15 Z" />
+        <path class="stroke" d="M16,2 A14,14 0 0,1 16,30" />
+        <line class="stroke" x1="16" y1="30" x2="16" y2="36" />
+        <line class="stroke" x1="10" y1="36" x2="22" y2="36" />
+      </g>
+
+      <!-- 13. Mắt kính học tập (Eyeglasses) -->
+      <g transform="translate(68, 174)">
+        <rect class="fill-soft" x="2" y="8" width="14" height="10" rx="3" />
+        <rect class="fill-soft" x="22" y="8" width="14" height="10" rx="3" />
+        <path class="stroke" d="M16,12 Q19,9 22,12" />
+        <line class="stroke" x1="2" y1="10" x2="-2" y2="8" />
+        <line class="stroke" x1="36" y1="10" x2="40" y2="8" />
+      </g>
+
+      <!-- 14. Bút máy (Fountain Pen) -->
+      <g transform="translate(122, 176)">
+        <rect class="fill-solid" x="10" y="6" width="26" height="7" rx="2" />
+        <polygon class="fill-soft" points="10,6 2,9.5 10,13" />
+        <line class="stroke" x1="2" y1="9.5" x2="6" y2="9.5" />
+        <path class="stroke" d="M26,6 L26,3 L16,3" />
+      </g>
+
+      <!-- 15. Ký hiệu Toán học & Ghim bảng (Math Symbols & Pushpin) -->
+      <g transform="translate(174, 176)">
+        <polyline class="stroke" points="2,14 6,14 9,20 14,6 26,6" />
+        <text x="15" y="19" fill="#3e5bde" font-family="Cambria Math, serif" font-size="12" font-weight="bold">x</text>
+        <!-- Dấu cộng, trừ, nhân, chia nhỏ -->
+        <line class="stroke" x1="34" y1="8" x2="40" y2="8" />
+        <line class="stroke" x1="37" y1="5" x2="37" y2="11" />
+        <line class="stroke" x1="34" y1="20" x2="40" y2="20" />
+        <circle class="dot" cx="37" cy="16.5" r="1.2" />
+        <circle class="dot" cx="37" cy="23.5" r="1.2" />
+      </g>
+
+      <!-- 16. Các ngôi sao và chấm tròn trang trí lấp đầy khoảng trống -->
+      <polygon class="fill-solid" points="70,48 72,52 76,52 73,55 74,59 70,56 66,59 67,55 64,52 68,52" />
+      <polygon class="fill-solid" points="142,46 143.5,49 147,49 144.5,51 145.5,54.5 142,52.5 138.5,54.5 139.5,51 137,49 140.5,49" />
+      <polygon class="fill-solid" points="56,148 57.5,151 61,151 58.5,153 59.5,156.5 56,154.5 52.5,156.5 53.5,153 51,151 54.5,151" />
+      <polygon class="fill-solid" points="204,154 205.5,157 209,157 206.5,159 207.5,162.5 204,160.5 200.5,162.5 201.5,159 199,157 202.5,157" />
+
+      <circle class="dot" cx="62" cy="18" r="2" />
+      <circle class="dot" cx="136" cy="18" r="2.2" />
+      <circle class="dot" cx="206" cy="48" r="2" />
+      <circle class="dot" cx="12" cy="62" r="1.8" />
+      <circle class="dot" cx="64" cy="96" r="2.2" />
+      <circle class="dot" cx="132" cy="98" r="1.8" />
+      <circle class="dot" cx="110" cy="156" r="2" />
+      <circle class="dot" cx="158" cy="166" r="2.2" />
+      <circle class="dot" cx="54" cy="206" r="2" />
+      <circle class="dot" cx="116" cy="208" r="1.8" />
+      <circle class="dot" cx="208" cy="206" r="2.2" />
+    </pattern>
+  </defs>
+
+  <!-- Nền trắng tuyệt đối -->
+  
+
+  <!-- Phủ lớp họa tiết học tập nghiêng 45 độ -->
+  <rect width="100%" height="100%" fill="url(#study-micro-pattern)" />
+</svg>

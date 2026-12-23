@@ -1,0 +1,86 @@
+{
+  "format": 1,
+  "name": "TestMation",
+  "description": "The page's own look from Template-To-Test: blue accents on cool grey, with its study pattern backgrounds.",
+  "author": "Template-To-Test",
+  "version": "1.0",
+  "colors": {
+    "light": {
+      "bg": "#eaeff5",
+      "surface": "#f6f8fb",
+      "surface2": "#ecf1f6",
+      "text": "#1e293b",
+      "muted": "#475569",
+      "line": "#d0d9e4",
+      "primary": "#2563eb",
+      "primary_soft": "#dbeafe",
+      "primary_ink": "#1e40af",
+      "on_primary": "#ffffff",
+      "accent": "#2563eb",
+      "pick": "#d97706",
+      "pick_soft": "#fef3c7",
+      "on_pick": "#ffffff",
+      "ok": "#16a34a",
+      "ok_soft": "#dcfce7",
+      "bad": "#dc2626",
+      "bad_soft": "#fee2e2",
+      "part": "#b45309",
+      "part_soft": "#fef3c7"
+    },
+    "dark": {
+      "bg": "#0b0f17",
+      "surface": "#131c2a",
+      "surface2": "#1a2638",
+      "text": "#f8fafc",
+      "muted": "#94a3b8",
+      "line": "#27374f",
+      "primary": "#3b82f6",
+      "primary_soft": "#1d2d47",
+      "primary_ink": "#bfdbfe",
+      "on_primary": "#ffffff",
+      "accent": "#3b82f6",
+      "pick": "#f59e0b",
+      "pick_soft": "#362610",
+      "on_pick": "#ffffff",
+      "ok": "#22c55e",
+      "ok_soft": "#113520",
+      "bad": "#ef4444",
+      "bad_soft": "#3d1818",
+      "part": "#f59e0b",
+      "part_soft": "#362610"
+    }
+  },
+  "style": {
+    "radius": 14,
+    "font_size": 18,
+    "font_size_mobile": 16
+  },
+  "fonts": {
+    "variable": false
+  },
+  "background": {
+    "opacity_light": 0.32,
+    "opacity_dark": 0.42,
+    "animate": true,
+    "fit": "cover",
+    "blur": 0
+  },
+  "icons": {
+    "tint": true
+  },
+  "result": {
+    "high": 8,
+    "mid": 5
+  },
+  "sounds": {
+    "time_warning_at": [
+      300,
+      60
+    ],
+    "volume": {
+      "click": 0.6,
+      "select": 0.7,
+      "music": 0.5
+    }
+  }
+}

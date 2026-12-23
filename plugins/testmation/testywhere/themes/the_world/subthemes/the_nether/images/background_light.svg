@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="netherLight" width="192" height="192" patternUnits="userSpaceOnUse">
+      <path d="M0 0h192M0 64h192M0 128h192M0 0v64M96 0v64M48 64v64M144 64v64M0 128v64M96 128v64" stroke="#b8291e" stroke-width="1" opacity="0.11"/>
+      <g opacity="0.20" transform="translate(20,18)">
+        <rect x="0" y="0" width="24" height="8" fill="#b8291e"/>
+        <rect x="0" y="8" width="24" height="16" fill="#732d2c"/>
+        <rect x="14" y="14" width="6" height="6" fill="#d99b1e"/>
+      </g>
+      <g opacity="0.20" transform="translate(116,80)">
+        <rect x="8" y="0" width="8" height="16" fill="#17968a"/>
+        <rect x="4" y="4" width="16" height="8" fill="#17968a"/>
+        <rect x="8" y="4" width="4" height="4" fill="#ffffff" opacity="0.7"/>
+      </g>
+      <g opacity="0.18" transform="translate(30,140)">
+        <rect x="0" y="6" width="12" height="12" fill="#c46b08"/>
+        <rect x="14" y="0" width="8" height="8" fill="#b8291e"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="#f2e7df"/>
+  <rect width="1920" height="1080" fill="url(#netherLight)"/>
+</svg>

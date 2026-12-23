@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "name": "The Nether",
+  "description": "The Nether theme: warm quartz and lava blackstone, blue soul fire, Nether pixel-art icons and deep, warm sounds of a fiery underworld.",
+  "author": "Template-To-Test",
+  "version": "1.0",
+  "colors": {
+    "light": {
+      "_note": "Quartz Fortress and Crimson Fungus palette (light): warm, easy-to-read quartz background with lava red, Nether gold and soul-fire blue accents.",
+      "bg": "#f2e7df",
+      "surface": "#fcf7f3",
+      "surface2": "#efe1d7",
+      "text": "#261816",
+      "muted": "#694e48",
+      "line": "#d6bcae",
+      "primary": "#b8291e",
+      "on_primary": "#ffffff",
+      "primary_soft": "#fadbd5",
+      "primary_ink": "#7d1912",
+      "accent": "#17968a",
+      "pick": "#c46b08",
+      "on_pick": "#ffffff",
+      "pick_soft": "#fce8cb",
+      "ok": "#1a8275",
+      "ok_soft": "#d3f2ee",
+      "bad": "#c41e2e",
+      "bad_soft": "#fcd9dd",
+      "part": "#9e570d",
+      "part_soft": "#f9e7ce"
+    },
+    "dark": {
+      "_note": "Blackstone and Lava palette (dark): dark cave background with lava orange, bright gold and soul-fire blue accents.",
+      "bg": "#170e0e",
+      "surface": "#231616",
+      "surface2": "#2e1d1d",
+      "text": "#f7ece6",
+      "muted": "#b89c94",
+      "line": "#4a2e2c",
+      "primary": "#c93f16",
+      "on_primary": "#ffffff",
+      "primary_soft": "#3d1a12",
+      "primary_ink": "#ffad8a",
+      "accent": "#3de8d8",
+      "pick": "#ffc53d",
+      "on_pick": "#261702",
+      "pick_soft": "#3d2b12",
+      "ok": "#1d9e90",
+      "ok_soft": "#0e2926",
+      "bad": "#d93040",
+      "bad_soft": "#361217",
+      "part": "#cc7a14",
+      "part_soft": "#30200d"
+    }
+  },
+  "style": {
+    "radius": 4,
+    "font_size": 18,
+    "font_size_mobile": 16
+  },
+  "fonts": {
+    "variable": false
+  },
+  "background": {
+    "opacity_light": 0.55,
+    "opacity_dark": 0.55,
+    "animate": true,
+    "fit": "cover",
+    "blur": 0
+  },
+  "icons": {
+    "tint": false
+  },
+  "result": {
+    "high": 8,
+    "mid": 5
+  },
+  "sounds": {
+    "time_warning_at": [
+      300,
+      60
+    ],
+    "volume": {
+      "click": 0.65,
+      "select": 0.7,
+      "correct": 0.75,
+      "wrong": 0.7,
+      "music": 0.45
+    }
+  }
+}

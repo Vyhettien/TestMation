@@ -1,0 +1,73 @@
+{
+  "format": 1,
+  "name": "Leaf",
+  "description": "Teal accents on warm paper, with every picture, icon and sound.",
+  "author": "Template-To-Test",
+  "version": "1.0",
+  "colors": {
+    "light": {
+      "_note": "Keys that start with _ are notes; the page ignores them. Colors are written as #rrggbb.",
+      "bg": "#f3f1e7",
+      "surface": "#fbfaf4",
+      "surface2": "#f0eee2",
+      "text": "#24332b",
+      "muted": "#5b6b61",
+      "line": "#d9d6c4",
+      "primary": "#0f766e",
+      "on_primary": "#ffffff",
+      "pick": "#b45309",
+      "on_pick": "#ffffff",
+      "ok": "#15803d",
+      "bad": "#b91c1c",
+      "part": "#a16207"
+    },
+    "dark": {
+      "bg": "#101613",
+      "surface": "#18211c",
+      "surface2": "#1f2a24",
+      "text": "#eef5ef",
+      "muted": "#9fb1a5",
+      "line": "#2e3d34",
+      "primary": "#2dd4bf",
+      "on_primary": "#06231f",
+      "pick": "#fbbf24",
+      "on_pick": "#2a1c02",
+      "ok": "#4ade80",
+      "bad": "#f87171",
+      "part": "#fbbf24"
+    }
+  },
+  "style": {
+    "radius": 18,
+    "font_size": 18,
+    "font_size_mobile": 16
+  },
+  "fonts": {
+    "variable": false
+  },
+  "background": {
+    "opacity_light": 0.55,
+    "opacity_dark": 0.45,
+    "animate": true,
+    "fit": "cover",
+    "blur": 0
+  },
+  "icons": {
+    "tint": true
+  },
+  "result": {
+    "high": 8,
+    "mid": 5
+  },
+  "sounds": {
+    "time_warning_at": [
+      300,
+      60
+    ],
+    "volume": {
+      "click": 0.6,
+      "select": 0.7,
+      "music": 0.5
+    }
+  }
+}
