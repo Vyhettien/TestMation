@@ -210,3 +210,7 @@ Dự án dùng hai giấy phép:
 
 - **GNU AGPLv3** ([LICENSE](LICENSE)): áp dụng cho toàn bộ dự án, trừ các theme Testywhere.
 - **SIL Open Font License 1.1 (OFL)**: áp dụng cho font chữ trong các theme Testywhere (`plugins/testmation/testywhere/themes/`, `testywhere-themes/`) và website `vercel/`. Thông tin bản quyền của từng font nằm trong file `OFL.txt` hoặc `README.md` ở mỗi thư mục `fonts/`.
+
+## 7. Liên hệ
+
+- Email: [xxorleans0@gmail.com](mailto:xxorleans0@gmail.com)
