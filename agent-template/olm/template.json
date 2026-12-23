@@ -1,0 +1,13 @@
+{
+  "name": "olm",
+  "platform": "olm",
+  "version": "0.12.23",
+  "format": 1,
+  "min_plugin": "0.12.23",
+  "exams": [
+    {"id": "mixed", "title": "Mixed", "file": "exams/olm_mixed.md"},
+    {"id": "mixed_en", "title": "Mixed - English", "file": "exams/olm_mixed_en.md"},
+    {"id": "hsa", "title": "HSA", "file": "exams/olm_hsa.md"},
+    {"id": "vact", "title": "V-ACT", "file": "exams/olm_vact.md"}
+  ]
+}
