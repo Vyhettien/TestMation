@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="mcDarkTile" width="192" height="192" patternUnits="userSpaceOnUse">
+      <rect width="192" height="192" fill="none"/>
+      <!-- Subtle deepslate tile mortar -->
+      <path d="M0 0h192M0 64h192M0 128h192M0 0v64M96 0v64M48 64v64M144 64v64M0 128v64M96 128v64" stroke="#4b5766" stroke-width="1.5" opacity="0.22"/>
+      <!-- Glowing Diamond Ore cluster -->
+      <g opacity="0.34" transform="translate(22,20)">
+        <rect x="0" y="0" width="8" height="8" fill="#4ae6db"/>
+        <rect x="10" y="6" width="6" height="6" fill="#4ae6db"/>
+        <rect x="2" y="14" width="6" height="6" fill="#2db5cf"/>
+      </g>
+      <!-- Glowing Emerald Ore cluster -->
+      <g opacity="0.30" transform="translate(122,82)">
+        <rect x="4" y="0" width="8" height="8" fill="#55c73e"/>
+        <rect x="14" y="8" width="6" height="6" fill="#55c73e"/>
+        <rect x="0" y="10" width="6" height="6" fill="#329424"/>
+      </g>
+      <!-- Glowing Gold Ore pixel -->
+      <g opacity="0.26" transform="translate(132,18)">
+        <rect x="0" y="0" width="6" height="6" fill="#f5c142"/>
+        <rect x="8" y="6" width="6" height="6" fill="#d99b1e"/>
+      </g>
+      <!-- Glowing Redstone Ore pixel -->
+      <g opacity="0.24" transform="translate(36,144)">
+        <rect x="0" y="0" width="6" height="6" fill="#ff6161"/>
+        <rect x="10" y="4" width="6" height="6" fill="#ff6161"/>
+      </g>
+      <!-- Tiny ambient star/xp sparkle -->
+      <rect x="84" y="114" width="4" height="4" fill="#8ef278" opacity="0.3"/>
+      <rect x="170" y="160" width="4" height="4" fill="#9cf5ec" opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="#121518"/>
+  <rect width="1920" height="1080" fill="url(#mcDarkTile)"/>
+</svg>

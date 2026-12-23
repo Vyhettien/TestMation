@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "name": "Overworld",
+  "description": "Overworld theme: grass block and dark deepslate colors, pixel-art icons, crisp fonts with full Vietnamese support, and cheerful blocky-world sounds.",
+  "author": "Template-To-Test",
+  "version": "1.0",
+  "colors": {
+    "light": {
+      "_note": "Overworld daytime palette (grass block green, birch wood, gold, diamond).",
+      "bg": "#e4edd8",
+      "surface": "#f7faf1",
+      "surface2": "#e8efe0",
+      "text": "#1c2419",
+      "muted": "#52604c",
+      "line": "#b6c4a4",
+      "primary": "#367d22",
+      "on_primary": "#ffffff",
+      "primary_soft": "#d8efd0",
+      "primary_ink": "#1d5212",
+      "accent": "#1e9e98",
+      "pick": "#b56b0d",
+      "on_pick": "#ffffff",
+      "pick_soft": "#faeac7",
+      "ok": "#2c7a2f",
+      "ok_soft": "#d7f2d8",
+      "bad": "#c42828",
+      "bad_soft": "#fadede",
+      "part": "#9c5e12",
+      "part_soft": "#f7e9cc"
+    },
+    "dark": {
+      "_note": "Overworld night and Deepslate palette (dark deepslate, emerald, diamond, torch gold).",
+      "bg": "#121518",
+      "surface": "#1c2026",
+      "surface2": "#252b33",
+      "text": "#edf3ea",
+      "muted": "#9ba99d",
+      "line": "#3a434e",
+      "primary": "#2a851e",
+      "on_primary": "#ffffff",
+      "primary_soft": "#173317",
+      "primary_ink": "#8ef278",
+      "accent": "#4ae6db",
+      "pick": "#f5c142",
+      "on_pick": "#261904",
+      "pick_soft": "#382c13",
+      "ok": "#2ea648",
+      "ok_soft": "#132917",
+      "bad": "#dc3545",
+      "bad_soft": "#331418",
+      "part": "#c77d14",
+      "part_soft": "#2e220f"
+    }
+  },
+  "style": {
+    "radius": 4,
+    "font_size": 18,
+    "font_size_mobile": 16
+  },
+  "fonts": {
+    "variable": false
+  },
+  "background": {
+    "opacity_light": 0.55,
+    "opacity_dark": 0.5,
+    "animate": true,
+    "fit": "cover",
+    "blur": 0
+  },
+  "icons": {
+    "tint": false
+  },
+  "result": {
+    "high": 8,
+    "mid": 5
+  },
+  "sounds": {
+    "time_warning_at": [
+      300,
+      60
+    ],
+    "volume": {
+      "click": 0.65,
+      "select": 0.7,
+      "correct": 0.75,
+      "wrong": 0.7,
+      "music": 0.45
+    }
+  }
+}

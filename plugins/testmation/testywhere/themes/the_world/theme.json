@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "name": "The World",
+  "description": "Three pixel-art worlds in one theme: the Overworld, The End and The Nether, each with its own colors, pixel-art pictures, icons and sounds.",
+  "author": "Template-To-Test",
+  "version": "2.0",
+  "subthemes": [
+    "overworld",
+    "the_end",
+    "the_nether"
+  ]
+}

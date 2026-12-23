@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="netherDark" width="192" height="192" patternUnits="userSpaceOnUse">
+      <path d="M0 0h192M0 64h192M0 128h192M0 0v64M96 0v64M48 64v64M144 64v64M0 128v64M96 128v64" stroke="#6b3432" stroke-width="1.5" opacity="0.24"/>
+      <g opacity="0.34" transform="translate(22,22)">
+        <rect x="0" y="0" width="8" height="8" fill="#ff6b35"/>
+        <rect x="10" y="6" width="6" height="6" fill="#ffc53d"/>
+      </g>
+      <g opacity="0.32" transform="translate(124,84)">
+        <rect x="4" y="0" width="8" height="8" fill="#3de8d8"/>
+        <rect x="14" y="8" width="6" height="6" fill="#1ab8b3"/>
+      </g>
+      <g opacity="0.28" transform="translate(134,18)">
+        <rect x="0" y="0" width="6" height="6" fill="#ffc53d"/>
+        <rect x="8" y="6" width="6" height="6" fill="#ff6b35"/>
+      </g>
+      <g opacity="0.24" transform="translate(36,144)">
+        <rect x="0" y="0" width="6" height="6" fill="#f2e6d8"/>
+        <rect x="10" y="4" width="6" height="6" fill="#a23ef2"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="#170e0e"/>
+  <rect width="1920" height="1080" fill="url(#netherDark)"/>
+</svg>

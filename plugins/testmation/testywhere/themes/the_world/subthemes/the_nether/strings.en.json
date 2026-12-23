@@ -1,0 +1,10 @@
+{
+  "_note": "List only the texts to change; the others come from the default theme (themes/default/subthemes/testmation/strings.en.json). Keys that start with _ are notes.",
+  "setup.start": "Enter the world",
+  "setup.random_go": "Draw and enter the world",
+  "common.submit": "Submit and end the game",
+  "test.answered": "Mined {done}/{total} blocks",
+  "result.excellent": "Diamond! 💎",
+  "result.good": "Gold ⭐",
+  "result.weak": "Wooden pickaxe: keep grinding ⛏"
+}

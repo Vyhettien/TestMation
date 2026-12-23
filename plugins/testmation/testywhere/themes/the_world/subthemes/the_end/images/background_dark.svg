@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="endDark" width="192" height="192" patternUnits="userSpaceOnUse">
+      <path d="M0 0h192M0 64h192M0 128h192M0 0v64M96 0v64M48 64v64M144 64v64M0 128v64M96 128v64" stroke="#533d80" stroke-width="1.5" opacity="0.24"/>
+      <g opacity="0.34" transform="translate(22,22)">
+        <rect x="0" y="0" width="6" height="6" fill="#c078ff"/>
+        <rect x="10" y="8" width="6" height="6" fill="#f573d0"/>
+      </g>
+      <g opacity="0.32" transform="translate(124,84)">
+        <rect x="4" y="0" width="8" height="8" fill="#3cf0d8"/>
+        <rect x="14" y="8" width="6" height="6" fill="#49e8b8"/>
+      </g>
+      <g opacity="0.26" transform="translate(136,18)">
+        <rect x="0" y="0" width="4" height="4" fill="#f2d06b"/>
+        <rect x="10" y="8" width="6" height="6" fill="#c078ff"/>
+      </g>
+      <g opacity="0.26" transform="translate(38,144)">
+        <rect x="0" y="0" width="6" height="6" fill="#f573d0"/>
+        <rect x="12" y="4" width="4" height="4" fill="#ffffff"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="#0c0914"/>
+  <rect width="1920" height="1080" fill="url(#endDark)"/>
+</svg>

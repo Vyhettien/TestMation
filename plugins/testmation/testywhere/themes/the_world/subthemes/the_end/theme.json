@@ -1,0 +1,90 @@
+{
+  "format": 1,
+  "name": "The End",
+  "description": "The End theme: soft cream End stone and obsidian-purple void, chorus flowers, glowing teal eyes, pixel-art icons and spacey, mystical sounds.",
+  "author": "Template-To-Test",
+  "version": "1.0",
+  "colors": {
+    "light": {
+      "_note": "End City and End Stone palette (light): soft cream End stone background with purpur purple, chorus pink and glowing teal accents.",
+      "bg": "#ece8d5",
+      "surface": "#fbfaf2",
+      "surface2": "#f0ebd9",
+      "text": "#22182b",
+      "muted": "#5e5070",
+      "line": "#cec5b4",
+      "primary": "#7a36b5",
+      "on_primary": "#ffffff",
+      "primary_soft": "#ebdbfa",
+      "primary_ink": "#4e1d7a",
+      "accent": "#12998e",
+      "pick": "#b8298e",
+      "on_pick": "#ffffff",
+      "pick_soft": "#fad9f0",
+      "ok": "#188a78",
+      "ok_soft": "#d3f2ec",
+      "bad": "#c92a54",
+      "bad_soft": "#fcdbe4",
+      "part": "#9a6c16",
+      "part_soft": "#f8edd0"
+    },
+    "dark": {
+      "_note": "The Void and Obsidian Pillar palette (dark): purple-black space background with glowing purpur purple, pink void glow and glowing teal accents.",
+      "bg": "#0c0914",
+      "surface": "#171224",
+      "surface2": "#221b36",
+      "text": "#f4effa",
+      "muted": "#a89abf",
+      "line": "#3d305c",
+      "primary": "#893ed6",
+      "on_primary": "#ffffff",
+      "primary_soft": "#2e1c4a",
+      "primary_ink": "#e3bfff",
+      "accent": "#3cf0d8",
+      "pick": "#f573d0",
+      "on_pick": "#26071e",
+      "pick_soft": "#3d1a35",
+      "ok": "#1ea386",
+      "ok_soft": "#0d2923",
+      "bad": "#d93662",
+      "bad_soft": "#33121e",
+      "part": "#c48a18",
+      "part_soft": "#2b2210"
+    }
+  },
+  "style": {
+    "radius": 4,
+    "font_size": 18,
+    "font_size_mobile": 16
+  },
+  "fonts": {
+    "variable": false
+  },
+  "background": {
+    "opacity_light": 0.55,
+    "opacity_dark": 0.55,
+    "animate": true,
+    "fit": "cover",
+    "blur": 0
+  },
+  "icons": {
+    "tint": false
+  },
+  "result": {
+    "high": 8,
+    "mid": 5
+  },
+  "sounds": {
+    "time_warning_at": [
+      300,
+      60
+    ],
+    "volume": {
+      "click": 0.65,
+      "select": 0.7,
+      "correct": 0.75,
+      "wrong": 0.7,
+      "music": 0.45
+    }
+  }
+}

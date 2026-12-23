@@ -1,0 +1,10 @@
+{
+  "_note": "List only the texts to change; the others come from the default theme (themes/default/subthemes/testmation/strings.json). Keys that start with _ are notes.",
+  "setup.start": "Vào thế giới",
+  "setup.random_go": "Rút câu và vào thế giới",
+  "common.submit": "Nộp bài, kết thúc ván",
+  "test.answered": "Đã đào {done}/{total} khối",
+  "result.excellent": "Kim cương! 💎",
+  "result.good": "Vàng ⭐",
+  "result.weak": "Cúp gỗ: cày thêm nhé ⛏"
+}
