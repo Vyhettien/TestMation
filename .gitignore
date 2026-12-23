@@ -1,0 +1,30 @@
+# Python cache and environments
+__pycache__/
+.venv/
+
+# Maintainer scripts and test suites stay local; this one line covers both
+# dev-tests/ (project) and plugins/testmation/dev-tests/ (plugin)
+dev-tests/
+
+# Runtime settings: only the shipped defaults are tracked
+plugins/testmation/config/tm_settings.json
+plugins/testmation/config/template/*/
+
+# Templates loaded with the template command: the folder ships empty
+plugins/testmation/template-to-test/*
+!plugins/testmation/template-to-test/.gitkeep
+
+# Release archives are built for GitHub Releases, never committed
+*.zip
+
+# Dashboard launcher (.exe, or the fallback .lnk): built on each machine; signing keys stay private
+plugins/testmation/dashboard/TestMationDashboard.exe
+plugins/testmation/dashboard/TestMationDashboard.lnk
+*.pfx
+
+# Agent worker scratch files (any folder)
+BRIEF.md
+FINDINGS.md
+REVIEW.md
+STATUS.md
+
